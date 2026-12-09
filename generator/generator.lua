@@ -12,6 +12,7 @@ print("COMMENTS_GENERATION",COMMENTS_GENERATION)
 local script_args = {...}
 --the autocomplete wrappers (enabled in C++ by ENABLE_AUTOCOMPLETE_WRAPPERS) are only generated when the targets contain autocompletion
 local ENABLE_AUTOCOMPLETE_WRAPPERS = (script_args[2] and script_args[2]:match("autocompletion")) and true or false
+print("ENABLE_AUTOCOMPLETE_WRAPPERS",ENABLE_AUTOCOMPLETE_WRAPPERS)
 --str_subst
 local pat = [[ \t{%[%(]]
 local str_subst = {
