@@ -7,7 +7,8 @@ package.path = package.path..";../../cimgui/generator/?.lua"
 local cpp2ffi = require"cpp2ffi"
 local copyfile = cpp2ffi.copyfile
 --take script args---------------------------
-local COMPILER, CPRE = cpp2ffi.GetScriptArgs({},...)
+local COMPILER, CPRE, INTERNAL_GENERATION, COMMENTS_GENERATION = cpp2ffi.GetScriptArgs({},...)
+print("COMMENTS_GENERATION",COMMENTS_GENERATION)
 local script_args = {...}
 --the autocomplete wrappers (enabled in C++ by ENABLE_AUTOCOMPLETE_WRAPPERS) are only generated when the targets contain autocompletion
 local ENABLE_AUTOCOMPLETE_WRAPPERS = (script_args[2] and script_args[2]:match("autocompletion")) and true or false
@@ -120,6 +121,7 @@ local function parseImGuiHeader(header, names, modulename)
 
 	parser:set_manuals(cimgui_manuals, modulename)
 	parser.skipped = cimgui_skipped
+	parser.COMMENTS_GENERATION = COMMENTS_GENERATION
 	parser.str_subst = str_subst
 	parser.cimgui_inherited =  dofile([[../../cimgui/generator/output/structs_and_enums.lua]])
 	parser.enum_prepend = {SquiggleStyle=true}
