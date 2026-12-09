@@ -25,6 +25,7 @@ local cimgui_manuals = {
 	TextEditor_GetText_alloc="TextEditor",
 	TextEditor_GetText_free="TextEditor",
 	TextEditor_GetText_static="TextEditor",
+--[[
 	TextEditor_SetAutoCompleteSuggestions_array="TextEditor",
 	AutoCompleteConfig_AutoCompleteConfig="AutoCompleteConfig",
 	AutoCompleteConfig_destroy="AutoCompleteConfig",
@@ -60,6 +61,7 @@ local cimgui_manuals = {
 	AutoCompleteState_GetSuggestion="AutoCompleteState",
 	AutoCompleteState_GetLabel="AutoCompleteState",
 	AutoCompleteState_SetSuggestionsPromise="AutoCompleteState",
+--]]
 	GetDejavu = true,
 	Getnotosans = true,
 	SetDejavu = true
