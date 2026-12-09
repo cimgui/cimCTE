@@ -652,7 +652,7 @@ CIMGUI_API void TextEditor_GetText_free(char* ptr);
 //returned value must be used to copy value before calling TextEditor_GetText_static again
 CIMGUI_API const char* TextEditor_GetText_static(TextEditor* self);
 
-#ifdef USE_JAMES_AUTOCOMPLETE
+#ifdef ENABLE_AUTOCOMPLETE_WRAPPERS
 ////////////Autocomplete
 //TextEditor_SetAutoCompleteConfig copies the config, so it can be destroyed afterwards
 //NULL strings are treated as empty
@@ -662,9 +662,8 @@ CIMGUI_API void AutoCompleteConfig_SetTriggerOnTyping(AutoCompleteConfig* self,b
 CIMGUI_API void AutoCompleteConfig_SetTriggerOnShortcut(AutoCompleteConfig* self,bool value);
 CIMGUI_API void AutoCompleteConfig_SetTriggerInComments(AutoCompleteConfig* self,bool value);
 CIMGUI_API void AutoCompleteConfig_SetTriggerInStrings(AutoCompleteConfig* self,bool value);
-CIMGUI_API void AutoCompleteConfig_SetTriggerCharacters(AutoCompleteConfig* self,const char* characters);
-CIMGUI_API void AutoCompleteConfig_SetWordCharacters(AutoCompleteConfig* self,const char* characters);
-CIMGUI_API void AutoCompleteConfig_SetTriggerShortcut(AutoCompleteConfig* self,ImGuiKeyChord shortcut);
+CIMGUI_API void AutoCompleteConfig_SetTriggerCodePoints(AutoCompleteConfig* self,const char* codepoints);
+CIMGUI_API void AutoCompleteConfig_SetExtraWordCodePoints(AutoCompleteConfig* self,const char* codepoints);
 CIMGUI_API void AutoCompleteConfig_SetAutoInsertSingleSuggestions(AutoCompleteConfig* self,bool value);
 CIMGUI_API void AutoCompleteConfig_SetTriggerDelay(AutoCompleteConfig* self,int milliseconds);
 CIMGUI_API void AutoCompleteConfig_SetNoSuggestionsLabel(AutoCompleteConfig* self,const char* label);
@@ -697,7 +696,7 @@ CIMGUI_API const char* AutoCompleteState_GetLabel(AutoCompleteState* self,size_t
 CIMGUI_API void AutoCompleteState_SetSuggestionsPromise(AutoCompleteState* self,bool value);
 //labels can be NULL, otherwise it must have count entries
 CIMGUI_API void TextEditor_SetAutoCompleteSuggestions_array(TextEditor* self,const char** suggestions,const char** labels,size_t count);
-#endif //USE_JAMES_AUTOCOMPLETE
+#endif //ENABLE_AUTOCOMPLETE_WRAPPERS
 ////////////Dejavu
 CIMGUI_API int GetDejavu(void** deja);
 CIMGUI_API int Getnotosans(void** noto);

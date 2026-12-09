@@ -45,7 +45,7 @@ CIMGUI_API const char* TextEditor_GetText_static(TextEditor* self)
     return str.c_str();
 }
 
-#ifdef USE_JAMES_AUTOCOMPLETE
+#ifdef ENABLE_AUTOCOMPLETE_WRAPPERS
 ////////////Autocomplete
 CIMGUI_API AutoCompleteConfig* AutoCompleteConfig_AutoCompleteConfig()
 {
@@ -71,17 +71,13 @@ CIMGUI_API void AutoCompleteConfig_SetTriggerInStrings(AutoCompleteConfig* self,
 {
     self->triggerInStrings = value;
 }
-CIMGUI_API void AutoCompleteConfig_SetTriggerCharacters(AutoCompleteConfig* self,const char* characters)
+CIMGUI_API void AutoCompleteConfig_SetTriggerCodePoints(AutoCompleteConfig* self,const char* codepoints)
 {
-    self->triggerCharacters = characters ? characters : "";
+    self->triggerCodePoints = codepoints ? codepoints : "";
 }
-CIMGUI_API void AutoCompleteConfig_SetWordCharacters(AutoCompleteConfig* self,const char* characters)
+CIMGUI_API void AutoCompleteConfig_SetExtraWordCodePoints(AutoCompleteConfig* self,const char* codepoints)
 {
-    self->wordCharacters = characters ? characters : "";
-}
-CIMGUI_API void AutoCompleteConfig_SetTriggerShortcut(AutoCompleteConfig* self,ImGuiKeyChord shortcut)
-{
-    self->triggerShortcut = shortcut;
+    self->extraWordCodePoints = codepoints ? codepoints : "";
 }
 CIMGUI_API void AutoCompleteConfig_SetAutoInsertSingleSuggestions(AutoCompleteConfig* self,bool value)
 {
@@ -207,7 +203,7 @@ CIMGUI_API void TextEditor_SetAutoCompleteSuggestions_array(TextEditor* self,con
     else
         self->SetAutoCompleteSuggestions(s);
 }
-#endif //USE_JAMES_AUTOCOMPLETE
+#endif //ENABLE_AUTOCOMPLETE_WRAPPERS
 ////////////Dejavu
 CIMGUI_API int Getnotosans(void** noto)
 {

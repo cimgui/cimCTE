@@ -8,6 +8,9 @@ local cpp2ffi = require"cpp2ffi"
 local copyfile = cpp2ffi.copyfile
 --take script args---------------------------
 local COMPILER, CPRE = cpp2ffi.GetScriptArgs({},...)
+local script_args = {...}
+--the autocomplete wrappers (enabled in C++ by ENABLE_AUTOCOMPLETE_WRAPPERS) are only generated when the targets contain autocompletion
+local ENABLE_AUTOCOMPLETE_WRAPPERS = (script_args[2] and script_args[2]:match("autocompletion")) and true or false
 --str_subst
 local pat = [[ \t{%[%(]]
 local str_subst = {
@@ -25,7 +28,11 @@ local cimgui_manuals = {
 	TextEditor_GetText_alloc="TextEditor",
 	TextEditor_GetText_free="TextEditor",
 	TextEditor_GetText_static="TextEditor",
---[[
+	GetDejavu = true,
+	Getnotosans = true,
+	SetDejavu = true
+}
+local autocomplete_manuals = {
 	TextEditor_SetAutoCompleteSuggestions_array="TextEditor",
 	AutoCompleteConfig_AutoCompleteConfig="AutoCompleteConfig",
 	AutoCompleteConfig_destroy="AutoCompleteConfig",
@@ -33,9 +40,8 @@ local cimgui_manuals = {
 	AutoCompleteConfig_SetTriggerOnShortcut="AutoCompleteConfig",
 	AutoCompleteConfig_SetTriggerInComments="AutoCompleteConfig",
 	AutoCompleteConfig_SetTriggerInStrings="AutoCompleteConfig",
-	AutoCompleteConfig_SetTriggerCharacters="AutoCompleteConfig",
-	AutoCompleteConfig_SetWordCharacters="AutoCompleteConfig",
-	AutoCompleteConfig_SetTriggerShortcut="AutoCompleteConfig",
+	AutoCompleteConfig_SetTriggerCodePoints="AutoCompleteConfig",
+	AutoCompleteConfig_SetExtraWordCodePoints="AutoCompleteConfig",
 	AutoCompleteConfig_SetAutoInsertSingleSuggestions="AutoCompleteConfig",
 	AutoCompleteConfig_SetTriggerDelay="AutoCompleteConfig",
 	AutoCompleteConfig_SetNoSuggestionsLabel="AutoCompleteConfig",
@@ -61,11 +67,12 @@ local cimgui_manuals = {
 	AutoCompleteState_GetSuggestion="AutoCompleteState",
 	AutoCompleteState_GetLabel="AutoCompleteState",
 	AutoCompleteState_SetSuggestionsPromise="AutoCompleteState",
---]]
-	GetDejavu = true,
-	Getnotosans = true,
-	SetDejavu = true
 }
+if ENABLE_AUTOCOMPLETE_WRAPPERS then
+	for k,v in pairs(autocomplete_manuals) do
+		cimgui_manuals[k] = v
+	end
+end
 local cimgui_skipped = {
 	--TextEditor_GetText = true,
 	--TextEditor_SetTextLines = true,
