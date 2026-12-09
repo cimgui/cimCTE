@@ -15,7 +15,7 @@
 
 #define igGetIO igGetIO_Nil
 
-#ifdef USE_JAMES_AUTOCOMPLETE
+#ifdef ENABLE_AUTOCOMPLETE_WRAPPERS
 // completes \alpha to α from the last backslash, like the Julia REPL
 static void latex_callback(AutoCompleteState* state)
 {
@@ -54,8 +54,8 @@ static int test_autocomplete(ImGuiIO* io, const char* text, const char* input, c
   TextEditor_SetLanguage(editor, TextEditor_LookupLanguage("Julia"));
 
   AutoCompleteConfig* config = AutoCompleteConfig_AutoCompleteConfig();
-  AutoCompleteConfig_SetTriggerCharacters(config, "\\");
-  AutoCompleteConfig_SetWordCharacters(config, "\\^_");
+  AutoCompleteConfig_SetTriggerCodePoints(config, "\\");
+  AutoCompleteConfig_SetExtraWordCodePoints(config, "\\^_");
   AutoCompleteConfig_SetTriggerDelay(config, 0);
   AutoCompleteConfig_SetCallback(config, latex_callback);
   TextEditor_SetAutoCompleteConfig(editor, config);
@@ -84,7 +84,8 @@ static int test_autocomplete(ImGuiIO* io, const char* text, const char* input, c
   TextEditor_destroy(editor);
   return ok;
 }
-#endif // USE_JAMES_AUTOCOMPLETE
+#endif // ENABLE_AUTOCOMPLETE_WRAPPERS
+
 int main(void)
 {
   assert(igDebugCheckVersionAndDataLayout(igGetVersion(), sizeof(ImGuiIO), sizeof(ImGuiStyle),
@@ -125,13 +126,14 @@ int main(void)
   }
   printf("%llu\n",ImGuiWindowFlags_NoTitleBar);
   printf("size: %d\n",sizeof(ImGuiWindowFlags_NoTitleBar));
-#ifdef USE_JAMES_AUTOCOMPLETE
+#ifdef ENABLE_AUTOCOMPLETE_WRAPPERS
   if (!test_autocomplete(io, "", "x\\al", "x\xce\xb1\n") ||
       !test_autocomplete(io, "^2", "x\\al", "x\xce\xb1^2\n")) {
     printf("autocomplete test failed\n");
     return 1;
   }
 #endif
+
   printf("DestroyContext()\n");
   igDestroyContext(NULL);
 
