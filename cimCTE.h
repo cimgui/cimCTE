@@ -8,9 +8,10 @@
 #ifdef CIMGUI_DEFINE_ENUMS_AND_STRUCTS
 typedef struct DocPos_c DocPos;
 typedef struct DocSelection_c DocSelection;
+typedef struct TextEditor_c TextEditor;
 typedef struct VisPos_c VisPos;
 
-typedef struct TextEditor TextEditor;
+typedef struct TextEditor_c TextEditor_c;
 struct DocPos_c
 {
   size_t line;
@@ -82,6 +83,73 @@ struct PopupData
 typedef struct PopupData PopupData;
 
 typedef enum {
+  moveUp,
+  moveUpAndSelect,
+  moveDown,
+  moveDownAndSelect,
+  shrinkSelections,
+  growSelections,
+  moveLeft,
+  moveLeftAndSelect,
+  moveLeftFast,
+  moveLeftFastAndSelect,
+  moveRight,
+  moveRightAndSelect,
+  moveRightFast,
+  moveRightFastAndSelect,
+  movePageUp,
+  movePageUpAndSelect,
+  movePageDown,
+  movePageDownAndSelect,
+  moveToTop,
+  moveToTopAndSelect,
+  moveToBottom,
+  moveToBottomAndSelect,
+  moveToStartOfLine,
+  moveToStartOfLineAndSelect,
+  moveToEndOfLine,
+  moveToEndOfLineAndSelect,
+  selectAll,
+  addNextOccurrence,
+  addNextWholeWordOccurrence,
+  selectAllOccurrence,
+  selectAllWholeWordOccurrence,
+  cut,
+  copy,
+  paste,
+  undo,
+  redo,
+  handleDelete,
+  handleDeleteWholeWord,
+  handleBackspace,
+  handleBackspaceWholeWord,
+  triggerAutoComplete,
+  removeSelectedLines,
+  deindentLines,
+  indentLines,
+  moveUpLines,
+  moveDownLines,
+  toggleComments,
+  openFindReplace,
+  findAll,
+  findNext,
+  toggleInsertMode,
+  handleEnter,
+  insertLineBelow,
+  insertLineAbove,
+  handleTab,
+  handleEscape,
+  custom
+ }Function;
+struct KeyMapping
+{
+  ImGuiKeyChord keychord;
+  ImGuiInputFlags flags;
+  Function function;
+};
+typedef struct KeyMapping KeyMapping;
+
+typedef enum {
 text=0,
 keyword=1,
 declaration=2,
@@ -90,7 +158,7 @@ string=4,
 punctuation=5,
 preprocessor=6,
 identifier=7,
-knownIdentifier=8,
+qualifiedSeparator=8,
 comment=9,
 background=10,
 cursor=11,
@@ -138,7 +206,7 @@ struct CodePoint
 };
 typedef struct CodePoint CodePoint;
 
-struct TextEditor
+struct TextEditor_c
 {
 };
 typedef struct DocPos_c DocPos_c;
@@ -146,10 +214,15 @@ typedef struct DocSelection_c DocSelection_c;
 typedef struct VisPos_c VisPos_c;
 typedef struct Change Change;
 
+typedef struct Changes Changes;
+
 typedef struct Decorator Decorator;
 typedef struct CustomCaret CustomCaret;
 typedef struct CustomLineNumber CustomLineNumber;
 typedef struct PopupData PopupData;
+typedef struct KeyMapping KeyMapping;
+typedef struct KeyMappings KeyMappings;
+
 typedef struct Palette Palette;
 
 typedef struct Glyph Glyph;
@@ -177,6 +250,7 @@ struct TrieAutoComplete
 
 #ifdef CIMGUI_DEFINE_ENUMS_AND_STRUCTS
 typedef struct DocPos_c DocPos;
+typedef struct TextEditor_c TextEditor;
 typedef struct VisPos_c VisPos;
 typedef struct DocSelection_c DocSelection;
 #endif
@@ -185,6 +259,9 @@ typedef struct DocPos_c DocPos_c;
 struct DocPos_c {
     size_t line;
     size_t index;
+};
+typedef struct TextEditor_c TextEditor_c;
+struct TextEditor_c {
 };
 typedef struct VisPos_c VisPos_c;
 struct VisPos_c {
@@ -207,12 +284,15 @@ typedef TextEditor::Decorator Decorator;
 typedef TextEditor::DocPos DocPos;
 typedef TextEditor::DocSelection DocSelection;
 typedef TextEditor::Glyph Glyph;
+typedef TextEditor::KeyMapping KeyMapping;
 typedef TextEditor::PopupData PopupData;
 typedef TextEditor::VisPos VisPos;
 typedef TextEditor::BreakOption BreakOption;
 typedef TextEditor::Color Color;
+typedef TextEditor::Function Function;
 typedef TextEditor::Scroll Scroll;
 typedef TextEditor::SquiggleStyle SquiggleStyle;
+typedef std::optional<DocPos> std_optional_DocPos;
 typedef std::vector<std::string> std_vector_std_string;
 typedef std::vector<std::string_view> std_vector_std_string_view;
 typedef std::vector<std::u16string_view> std_vector_std_u16string_view;
@@ -220,7 +300,9 @@ typedef std::vector<std::wstring_view> std_vector_std_wstring_view;
 typedef TextEditor::AutoCompleteConfig AutoCompleteConfig;
 typedef TextEditor::AutoCompleteState AutoCompleteState;
 typedef TextEditor::Change Change;
+typedef TextEditor::Changes Changes;
 typedef TextEditor::Iterator Iterator;
+typedef TextEditor::KeyMappings KeyMappings;
 typedef TextEditor::Language Language;
 typedef TextEditor::LineBreakConfig LineBreakConfig;
 typedef TextEditor::Palette Palette;
@@ -246,8 +328,6 @@ CIMGUI_API void TextEditor_SetWordWrapEnabled(TextEditor* self,bool value);
 CIMGUI_API bool TextEditor_IsWordWrapEnabled(TextEditor* self);
 CIMGUI_API void TextEditor_SetReadOnlyEnabled(TextEditor* self,bool value);
 CIMGUI_API bool TextEditor_IsReadOnlyEnabled(TextEditor* self);
-CIMGUI_API void TextEditor_SetFindReplaceEnabled(TextEditor* self,bool value);
-CIMGUI_API bool TextEditor_IsFindReplaceEnabled(TextEditor* self);
 CIMGUI_API void TextEditor_SetCaretsVisible(TextEditor* self,bool value);
 CIMGUI_API bool TextEditor_IsCaretsVisible(TextEditor* self);
 CIMGUI_API void TextEditor_SetAutoIndentEnabled(TextEditor* self,bool value);
@@ -258,6 +338,8 @@ CIMGUI_API void TextEditor_SetShowSpacesEnabled(TextEditor* self,bool value);
 CIMGUI_API bool TextEditor_IsShowSpacesEnabled(TextEditor* self);
 CIMGUI_API void TextEditor_SetShowTabsEnabled(TextEditor* self,bool value);
 CIMGUI_API bool TextEditor_IsShowTabsEnabled(TextEditor* self);
+CIMGUI_API void TextEditor_SetShortTabsEnabled(TextEditor* self,bool value);
+CIMGUI_API bool TextEditor_IsShortTabsEnabled(TextEditor* self);
 CIMGUI_API void TextEditor_SetShowLineNumbersEnabled(TextEditor* self,bool value);
 CIMGUI_API bool TextEditor_IsShowLineNumbersEnabled(TextEditor* self);
 CIMGUI_API void TextEditor_SetShowMiniMapEnabled(TextEditor* self,bool value);
@@ -295,8 +377,18 @@ CIMGUI_API const char* TextEditor_GetSectionText_DocPos(TextEditor* self,DocPos_
 CIMGUI_API const char* TextEditor_GetSectionText_DocSelection(TextEditor* self,const DocSelection_c selection);
 CIMGUI_API const char* TextEditor_GetCursorText(TextEditor* self,size_t cursor);
 CIMGUI_API const char* TextEditor_GetLineText(TextEditor* self,size_t line);
+CIMGUI_API ImWchar TextEditor_GetCodePoint(TextEditor* self,DocPos_c pos);
+CIMGUI_API void TextEditor_ReplaceAllText(TextEditor* self,const char* text);
 CIMGUI_API void TextEditor_ReplaceSectionText_DocPos(TextEditor* self,DocPos_c start,DocPos_c end,const char* text);
 CIMGUI_API void TextEditor_ReplaceSectionText_DocSelection(TextEditor* self,const DocSelection_c selection,const char* text);
+CIMGUI_API void TextEditor_InsertSectionText(TextEditor* self,DocPos_c pos,const char* text);
+CIMGUI_API Change* Change_Change_Nil(void);
+CIMGUI_API void Change_destroy(Change* self);
+CIMGUI_API Change* Change_Change_DocPosstd_string_view(DocPos_c pos,const char* text);
+CIMGUI_API Change* Change_Change_DocPosDocPos(DocPos_c start,DocPos_c end);
+CIMGUI_API void Changes_insertText(Changes* self,DocPos_c pos,const char* text);
+CIMGUI_API void Changes_deleteText(Changes* self,DocPos_c start,DocPos_c end);
+CIMGUI_API DocPos_c Changes_applyChangesToPosition(Changes* self,const TextEditor_c editor,DocPos_c pos);
 CIMGUI_API void TextEditor_ClearText(TextEditor* self);
 CIMGUI_API bool TextEditor_IsEmpty(TextEditor* self);
 CIMGUI_API size_t TextEditor_GetLineCount(TextEditor* self);
@@ -310,6 +402,8 @@ CIMGUI_API void TextEditor_Redo(TextEditor* self);
 CIMGUI_API bool TextEditor_CanUndo(TextEditor* self);
 CIMGUI_API bool TextEditor_CanRedo(TextEditor* self);
 CIMGUI_API size_t TextEditor_GetUndoIndex(TextEditor* self);
+CIMGUI_API void TextEditor_StartTransactionAggregation(TextEditor* self);
+CIMGUI_API void TextEditor_EndTransactionAggregation(TextEditor* self);
 CIMGUI_API void TextEditor_SelectAll(TextEditor* self);
 CIMGUI_API void TextEditor_SelectLine(TextEditor* self,size_t line);
 CIMGUI_API void TextEditor_SelectLines(TextEditor* self,size_t start,size_t end);
@@ -336,6 +430,25 @@ CIMGUI_API bool TextEditor_IsMousePosOverGlyph(TextEditor* self,const ImVec2_c m
 CIMGUI_API bool TextEditor_IsMousePosOverTextArea(TextEditor* self,const ImVec2_c mousePos);
 CIMGUI_API DocPos_c TextEditor_GetDocPosAtMousePos(TextEditor* self,const ImVec2_c mousePos);
 CIMGUI_API const char* TextEditor_GetWordAtMousePos(TextEditor* self,const ImVec2_c mousePos);
+CIMGUI_API bool TextEditor_IsWord(TextEditor* self,DocPos_c pos);
+CIMGUI_API bool TextEditor_IsKeyword(TextEditor* self,DocPos_c pos);
+CIMGUI_API bool TextEditor_IsDeclaration(TextEditor* self,DocPos_c pos);
+CIMGUI_API bool TextEditor_IsIdentifier(TextEditor* self,DocPos_c pos);
+CIMGUI_API bool TextEditor_IsNumber(TextEditor* self,DocPos_c pos);
+CIMGUI_API bool TextEditor_IsString(TextEditor* self,DocPos_c pos);
+CIMGUI_API bool TextEditor_IsWhiteSpace(TextEditor* self,DocPos_c pos);
+CIMGUI_API bool TextEditor_IsPunctuation(TextEditor* self,DocPos_c pos);
+CIMGUI_API bool TextEditor_IsComment(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetWord(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetKeyword(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetDeclaration(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetIdentifier(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetNumber(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetString(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetWhiteSpace(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetPunctuation(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetComment(TextEditor* self,DocPos_c pos);
+CIMGUI_API const char* TextEditor_GetQualifiedIdentifier(TextEditor* self,DocPos_c pos);
 CIMGUI_API void TextEditor_ScrollToLine(TextEditor* self,size_t line,Scroll alignment);
 CIMGUI_API size_t TextEditor_GetFirstVisibleRow(TextEditor* self);
 CIMGUI_API size_t TextEditor_GetLastVisibleRow(TextEditor* self);
@@ -344,13 +457,17 @@ CIMGUI_API size_t TextEditor_GetLastVisibleColumn(TextEditor* self);
 CIMGUI_API void TextEditor_SetCursor(TextEditor* self,DocPos_c pos);
 CIMGUI_API float TextEditor_GetLineHeight(TextEditor* self);
 CIMGUI_API float TextEditor_GetGlyphWidth(TextEditor* self);
+CIMGUI_API DocPos_c TextEditor_NormalizePos_DocPos(TextEditor* self,DocPos_c pos);
+CIMGUI_API VisPos_c TextEditor_NormalizePos_VisPos(TextEditor* self,VisPos_c pos);
+CIMGUI_API bool TextEditor_IsValidPos_DocPos(TextEditor* self,DocPos_c pos);
+CIMGUI_API bool TextEditor_IsValidPos_VisPos(TextEditor* self,VisPos_c pos);
 CIMGUI_API VisPos_c TextEditor_DocPos2VisPos(TextEditor* self,DocPos_c pos);
 CIMGUI_API DocPos_c TextEditor_VisPos2DocPos(TextEditor* self,VisPos_c pos);
 CIMGUI_API ImVec2_c TextEditor_DocPos2ScreenPos(TextEditor* self,DocPos_c pos);
 CIMGUI_API bool TextEditor_IsDocPosVisible(TextEditor* self,DocPos_c pos);
 CIMGUI_API bool TextEditor_IsVisPosOverGlyph(TextEditor* self,VisPos_c pos);
-CIMGUI_API DocPos_c TextEditor_FindWordStart(TextEditor* self,DocPos_c pos,bool wordOnly);
-CIMGUI_API DocPos_c TextEditor_FindWordEnd(TextEditor* self,DocPos_c pos,bool wordOnly);
+CIMGUI_API DocPos_c TextEditor_FindWordStart(TextEditor* self,DocPos_c pos);
+CIMGUI_API DocPos_c TextEditor_FindWordEnd(TextEditor* self,DocPos_c pos);
 CIMGUI_API void TextEditor_SelectFirstOccurrenceOf(TextEditor* self,const char* text,bool caseSensitive,bool wholeWord);
 CIMGUI_API void TextEditor_SelectNextOccurrenceOf(TextEditor* self,const char* text,bool caseSensitive,bool wholeWord);
 CIMGUI_API void TextEditor_SelectAllOccurrencesOf(TextEditor* self,const char* text,bool caseSensitive,bool wholeWord);
@@ -363,6 +480,9 @@ CIMGUI_API void TextEditor_FindNext(TextEditor* self);
 CIMGUI_API void TextEditor_FindAll(TextEditor* self);
 CIMGUI_API void TextEditor_SetFindButtonLabel(TextEditor* self,const char* label);
 CIMGUI_API void TextEditor_SetFindAllButtonLabel(TextEditor* self,const char* label);
+CIMGUI_API void TextEditor_SetFindCapsButtonLabel(TextEditor* self,const char* label);
+CIMGUI_API void TextEditor_SetFindWholeWordButtonLabel(TextEditor* self,const char* label);
+CIMGUI_API void TextEditor_SetFindCloseButtonLabel(TextEditor* self,const char* label);
 CIMGUI_API void TextEditor_SetReplaceButtonLabel(TextEditor* self,const char* label);
 CIMGUI_API void TextEditor_SetReplaceAllButtonLabel(TextEditor* self,const char* label);
 CIMGUI_API void TextEditor_AddMarker(TextEditor* self,size_t line,ImU32 lineNumberColor,ImU32 textColor,const char* lineNumberTooltip,const char* textTooltip);
@@ -376,6 +496,7 @@ CIMGUI_API bool TextEditor_HasSquiggles(TextEditor* self);
 CIMGUI_API void TextEditor_SetChangeCallback(TextEditor* self,void(*cb)(),int delay);
 CIMGUI_API void TextEditor_ClearChangeCallback(TextEditor* self);
 CIMGUI_API bool TextEditor_HasChangeCallback(TextEditor* self);
+CIMGUI_API void TextEditor_SetTransactionCallback(TextEditor* self,void(*cb)(const Changes*));
 CIMGUI_API void TextEditor_ClearTransactionCallback(TextEditor* self);
 CIMGUI_API bool TextEditor_HasTransactionCallback(TextEditor* self);
 CIMGUI_API void TextEditor_SetInsertor(TextEditor* self,void*(*cb)(size_t));
@@ -425,6 +546,16 @@ CIMGUI_API void TextEditor_StripTrailingWhitespaces(TextEditor* self);
 CIMGUI_API void TextEditor_FilterLines(TextEditor* self,const char*(*cb)(const char*));
 CIMGUI_API void TextEditor_TabsToSpaces(TextEditor* self);
 CIMGUI_API void TextEditor_SpacesToTabs(TextEditor* self);
+CIMGUI_API KeyMapping* KeyMapping_KeyMapping_Nil(void);
+CIMGUI_API void KeyMapping_destroy(KeyMapping* self);
+CIMGUI_API KeyMapping* KeyMapping_KeyMapping_KeyChord(ImGuiKeyChord keychord,ImGuiInputFlags flags,Function function);
+CIMGUI_API void KeyMappings_setDefaults(KeyMappings* self);
+CIMGUI_API void KeyMappings_insertMapping(KeyMappings* self,ImGuiKeyChord keychord,bool repeat,Function function);
+CIMGUI_API void KeyMappings_deleteMapping(KeyMappings* self,ImGuiKeyChord keychord);
+CIMGUI_API void TextEditor_SetKeyMappings(TextEditor* self,const KeyMappings* mapping);
+CIMGUI_API void TextEditor_ResetKeyMappings(TextEditor* self);
+CIMGUI_API const KeyMappings* TextEditor_GetKeyMappings(TextEditor* self);
+CIMGUI_API void TextEditor_SetCustomFunctionCallback(TextEditor* self,void(*cb)(ImGuiKeyChord));
 CIMGUI_API ImU32 Palette_get(Palette* self,Color color);
 CIMGUI_API void TextEditor_SetPalette(TextEditor* self,const Palette* newPalette);
 CIMGUI_API const Palette* TextEditor_GetPalette(TextEditor* self);
@@ -432,6 +563,7 @@ CIMGUI_API void TextEditor_SetDefaultPalette(const Palette* aValue);
 CIMGUI_API Palette* TextEditor_GetDefaultPalette(void);
 CIMGUI_API const Palette* TextEditor_GetDarkPalette(void);
 CIMGUI_API const Palette* TextEditor_GetLightPalette(void);
+CIMGUI_API Color TextEditor_GetColor(TextEditor* self,DocPos_c pos);
 CIMGUI_API Glyph* Glyph_Glyph_Nil(void);
 CIMGUI_API void Glyph_destroy(Glyph* self);
 CIMGUI_API Glyph* Glyph_Glyph_Wchar(ImWchar cp);
@@ -446,7 +578,7 @@ CIMGUI_API void TextEditor_SetLanguage(TextEditor* self,const Language* language
 CIMGUI_API const Language* TextEditor_GetLanguage(TextEditor* self);
 CIMGUI_API bool TextEditor_HasLanguage(TextEditor* self);
 CIMGUI_API const char* TextEditor_GetLanguageName(TextEditor* self);
-CIMGUI_API void TextEditor_SetLanguageChangeCallback(TextEditor* self,void(*cb)());
+CIMGUI_API void TextEditor_SetLanguageChangedCallback(TextEditor* self,void(*cb)());
 CIMGUI_API const Language* TextEditor_LookupLanguage(const char* name);
 CIMGUI_API const Language* TextEditor_LookupLanguageByExtension(const char* extension);
 CIMGUI_API void TextEditor_IterateIdentifiers(TextEditor* self,void(*cb)(const char*));
@@ -490,6 +622,8 @@ CIMGUI_API void TextDiff_SetShowSpacesEnabled(TextDiff* self,bool value);
 CIMGUI_API bool TextDiff_IsShowSpacesEnabled(TextDiff* self);
 CIMGUI_API void TextDiff_SetShowTabsEnabled(TextDiff* self,bool value);
 CIMGUI_API bool TextDiff_IsShowTabsEnabled(TextDiff* self);
+CIMGUI_API void TextDiff_SetShortTabsEnabled(TextDiff* self,bool value);
+CIMGUI_API bool TextDiff_IsShortTabsEnabled(TextDiff* self);
 CIMGUI_API void TextDiff_SetShowScrollbarMiniMapEnabled(TextDiff* self,bool value);
 CIMGUI_API bool TextDiff_IsShowScrollbarMiniMapEnabled(TextDiff* self);
 CIMGUI_API void TextDiff_SetLanguage(TextDiff* self,const Language* language);
@@ -517,6 +651,8 @@ CIMGUI_API char* TextEditor_GetText_alloc(TextEditor* self);
 CIMGUI_API void TextEditor_GetText_free(char* ptr);
 //returned value must be used to copy value before calling TextEditor_GetText_static again
 CIMGUI_API const char* TextEditor_GetText_static(TextEditor* self);
+
+#ifdef USE_JAMES_AUTOCOMPLETE
 ////////////Autocomplete
 //TextEditor_SetAutoCompleteConfig copies the config, so it can be destroyed afterwards
 //NULL strings are treated as empty
@@ -561,6 +697,7 @@ CIMGUI_API const char* AutoCompleteState_GetLabel(AutoCompleteState* self,size_t
 CIMGUI_API void AutoCompleteState_SetSuggestionsPromise(AutoCompleteState* self,bool value);
 //labels can be NULL, otherwise it must have count entries
 CIMGUI_API void TextEditor_SetAutoCompleteSuggestions_array(TextEditor* self,const char** suggestions,const char** labels,size_t count);
+#endif //USE_JAMES_AUTOCOMPLETE
 ////////////Dejavu
 CIMGUI_API int GetDejavu(void** deja);
 CIMGUI_API int Getnotosans(void** noto);

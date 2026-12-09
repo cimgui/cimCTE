@@ -791,6 +791,216 @@
       "stname": "AutoCompleteState"
     }
   ],
+  "Change_Change": [
+    {
+      "args": "()",
+      "argsT": [],
+      "argsoriginal": "()",
+      "call_args": "()",
+      "cimguiname": "Change_Change",
+      "constructor": true,
+      "defaults": {},
+      "funcname": "Change",
+      "location": "TextEditor:236",
+      "namespace": "TextEditor::Change",
+      "ov_cimguiname": "Change_Change_Nil",
+      "signature": "()",
+      "stname": "Change"
+    },
+    {
+      "args": "(DocPos_c pos,const char* text)",
+      "argsT": [
+        {
+          "name": "pos",
+          "type": "DocPos"
+        },
+        {
+          "name": "text",
+          "type": "const char*"
+        }
+      ],
+      "argsoriginal": "(DocPos pos,const std::string_view& text)",
+      "call_args": "(pos,text)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos),text)",
+      "cimguiname": "Change_Change",
+      "constructor": true,
+      "defaults": {},
+      "funcname": "Change",
+      "location": "TextEditor:239",
+      "namespace": "TextEditor::Change",
+      "ov_cimguiname": "Change_Change_DocPosstd_string_view",
+      "signature": "(DocPos,const std::string_view)",
+      "stname": "Change"
+    },
+    {
+      "args": "(DocPos_c start,DocPos_c end)",
+      "argsT": [
+        {
+          "name": "start",
+          "type": "DocPos"
+        },
+        {
+          "name": "end",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos start,DocPos end)",
+      "call_args": "(start,end)",
+      "call_args_conv": "(ConvertToCPP_DocPos(start),ConvertToCPP_DocPos(end))",
+      "cimguiname": "Change_Change",
+      "constructor": true,
+      "defaults": {},
+      "funcname": "Change",
+      "location": "TextEditor:240",
+      "namespace": "TextEditor::Change",
+      "ov_cimguiname": "Change_Change_DocPosDocPos",
+      "signature": "(DocPos,DocPos)",
+      "stname": "Change"
+    }
+  ],
+  "Change_destroy": [
+    {
+      "args": "(Change* self)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "Change*"
+        }
+      ],
+      "call_args": "(self)",
+      "cimguiname": "Change_destroy",
+      "defaults": {},
+      "destructor": true,
+      "location": "TextEditor:236",
+      "ov_cimguiname": "Change_destroy",
+      "ret": "void",
+      "signature": "(Change*)",
+      "stname": "Change"
+    }
+  ],
+  "Changes_applyChangesToPosition": [
+    {
+      "args": "(Changes* self,const TextEditor_c editor,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "Changes*"
+        },
+        {
+          "name": "editor",
+          "type": "const TextEditor"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(const TextEditor& editor,DocPos pos)",
+      "call_args": "(editor,pos)",
+      "call_args_conv": "(ConvertToCPP_TextEditor(editor),ConvertToCPP_DocPos(pos))",
+      "cimguiname": "Changes_applyChangesToPosition",
+      "conv": "DocPos",
+      "defaults": {},
+      "funcname": "applyChangesToPosition",
+      "location": "TextEditor:260",
+      "namespace": "TextEditor::Changes",
+      "nonUDT": 1,
+      "ov_cimguiname": "Changes_applyChangesToPosition",
+      "ret": "DocPos_c",
+      "signature": "(const TextEditor,DocPos)const",
+      "stname": "Changes"
+    }
+  ],
+  "Changes_deleteText": [
+    {
+      "args": "(Changes* self,DocPos_c start,DocPos_c end)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "Changes*"
+        },
+        {
+          "name": "start",
+          "type": "DocPos"
+        },
+        {
+          "name": "end",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos start,DocPos end)",
+      "call_args": "(start,end)",
+      "call_args_conv": "(ConvertToCPP_DocPos(start),ConvertToCPP_DocPos(end))",
+      "cimguiname": "Changes_deleteText",
+      "defaults": {},
+      "funcname": "deleteText",
+      "location": "TextEditor:253",
+      "namespace": "TextEditor::Changes",
+      "ov_cimguiname": "Changes_deleteText",
+      "ret": "void",
+      "signature": "(DocPos,DocPos)",
+      "stname": "Changes"
+    }
+  ],
+  "Changes_insertText": [
+    {
+      "args": "(Changes* self,DocPos_c pos,const char* text)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "Changes*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        },
+        {
+          "name": "text",
+          "type": "const char*"
+        }
+      ],
+      "argsoriginal": "(DocPos pos,const std::string_view& text)",
+      "call_args": "(pos,text)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos),text)",
+      "cimguiname": "Changes_insertText",
+      "defaults": {},
+      "funcname": "insertText",
+      "location": "TextEditor:252",
+      "namespace": "TextEditor::Changes",
+      "ov_cimguiname": "Changes_insertText",
+      "ret": "void",
+      "signature": "(DocPos,const std::string_view)",
+      "stname": "Changes"
+    }
+  ],
+  "Changes_validateAndOrder": [
+    {
+      "args": "(Changes* self,const TextEditor editor)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "Changes*"
+        },
+        {
+          "name": "editor",
+          "type": "const TextEditor"
+        }
+      ],
+      "argsoriginal": "(const TextEditor& editor)",
+      "call_args": "(editor)",
+      "cimguiname": "Changes_validateAndOrder",
+      "defaults": {},
+      "funcname": "validateAndOrder",
+      "location": "TextEditor:257",
+      "namespace": "TextEditor::Changes",
+      "ov_cimguiname": "Changes_validateAndOrder",
+      "ret": "optional<Changes>",
+      "signature": "(const TextEditor)const",
+      "skipped": true,
+      "stdret": "std::",
+      "stname": "Changes"
+    }
+  ],
   "CodePoint_getGlyphWidth": [
     {
       "args": "(ImWchar codepoint)",
@@ -806,7 +1016,7 @@
       "defaults": {},
       "funcname": "getGlyphWidth",
       "is_static_function": true,
-      "location": "TextEditor:882",
+      "location": "TextEditor:1099",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_getGlyphWidth",
       "ret": "size_t",
@@ -829,7 +1039,7 @@
       "defaults": {},
       "funcname": "isBracketCloser",
       "is_static_function": true,
-      "location": "TextEditor:940",
+      "location": "TextEditor:1157",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isBracketCloser",
       "ret": "bool",
@@ -852,7 +1062,7 @@
       "defaults": {},
       "funcname": "isBracketOpener",
       "is_static_function": true,
-      "location": "TextEditor:933",
+      "location": "TextEditor:1150",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isBracketOpener",
       "ret": "bool",
@@ -875,7 +1085,7 @@
       "defaults": {},
       "funcname": "isEastAsian",
       "is_static_function": true,
-      "location": "TextEditor:881",
+      "location": "TextEditor:1098",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isEastAsian",
       "ret": "bool",
@@ -898,7 +1108,7 @@
       "defaults": {},
       "funcname": "isLetter",
       "is_static_function": true,
-      "location": "TextEditor:873",
+      "location": "TextEditor:1090",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isLetter",
       "ret": "bool",
@@ -921,7 +1131,7 @@
       "defaults": {},
       "funcname": "isLower",
       "is_static_function": true,
-      "location": "TextEditor:879",
+      "location": "TextEditor:1096",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isLower",
       "ret": "bool",
@@ -948,7 +1158,7 @@
       "defaults": {},
       "funcname": "isMatchingBrackets",
       "is_static_function": true,
-      "location": "TextEditor:947",
+      "location": "TextEditor:1164",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isMatchingBrackets",
       "ret": "bool",
@@ -975,7 +1185,7 @@
       "defaults": {},
       "funcname": "isMatchingPair",
       "is_static_function": true,
-      "location": "TextEditor:929",
+      "location": "TextEditor:1146",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isMatchingPair",
       "ret": "bool",
@@ -998,7 +1208,7 @@
       "defaults": {},
       "funcname": "isNumber",
       "is_static_function": true,
-      "location": "TextEditor:874",
+      "location": "TextEditor:1091",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isNumber",
       "ret": "bool",
@@ -1021,7 +1231,7 @@
       "defaults": {},
       "funcname": "isPairCloser",
       "is_static_function": true,
-      "location": "TextEditor:904",
+      "location": "TextEditor:1121",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isPairCloser",
       "ret": "bool",
@@ -1044,7 +1254,7 @@
       "defaults": {},
       "funcname": "isPairOpener",
       "is_static_function": true,
-      "location": "TextEditor:895",
+      "location": "TextEditor:1112",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isPairOpener",
       "ret": "bool",
@@ -1067,7 +1277,7 @@
       "defaults": {},
       "funcname": "isUpper",
       "is_static_function": true,
-      "location": "TextEditor:880",
+      "location": "TextEditor:1097",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isUpper",
       "ret": "bool",
@@ -1090,7 +1300,7 @@
       "defaults": {},
       "funcname": "isWhiteSpace",
       "is_static_function": true,
-      "location": "TextEditor:876",
+      "location": "TextEditor:1093",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isWhiteSpace",
       "ret": "bool",
@@ -1113,7 +1323,7 @@
       "defaults": {},
       "funcname": "isWord",
       "is_static_function": true,
-      "location": "TextEditor:875",
+      "location": "TextEditor:1092",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isWord",
       "ret": "bool",
@@ -1136,7 +1346,7 @@
       "defaults": {},
       "funcname": "isXidContinue",
       "is_static_function": true,
-      "location": "TextEditor:878",
+      "location": "TextEditor:1095",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isXidContinue",
       "ret": "bool",
@@ -1159,7 +1369,7 @@
       "defaults": {},
       "funcname": "isXidStart",
       "is_static_function": true,
-      "location": "TextEditor:877",
+      "location": "TextEditor:1094",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_isXidStart",
       "ret": "bool",
@@ -1190,7 +1400,7 @@
       "defaults": {},
       "funcname": "read",
       "is_static_function": true,
-      "location": "TextEditor:871",
+      "location": "TextEditor:1088",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_read",
       "ret": "const_iterator",
@@ -1219,7 +1429,7 @@
       "defaults": {},
       "funcname": "skipBOM",
       "is_static_function": true,
-      "location": "TextEditor:870",
+      "location": "TextEditor:1087",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_skipBOM",
       "ret": "const_iterator",
@@ -1244,7 +1454,7 @@
       "defaults": {},
       "funcname": "toLower",
       "is_static_function": true,
-      "location": "TextEditor:884",
+      "location": "TextEditor:1101",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_toLower",
       "ret": "ImWchar",
@@ -1267,7 +1477,7 @@
       "defaults": {},
       "funcname": "toPairCloser",
       "is_static_function": true,
-      "location": "TextEditor:913",
+      "location": "TextEditor:1130",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_toPairCloser",
       "ret": "ImWchar",
@@ -1290,7 +1500,7 @@
       "defaults": {},
       "funcname": "toPairOpener",
       "is_static_function": true,
-      "location": "TextEditor:921",
+      "location": "TextEditor:1138",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_toPairOpener",
       "ret": "ImWchar",
@@ -1313,7 +1523,7 @@
       "defaults": {},
       "funcname": "toUpper",
       "is_static_function": true,
-      "location": "TextEditor:883",
+      "location": "TextEditor:1100",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_toUpper",
       "ret": "ImWchar",
@@ -1340,7 +1550,7 @@
       "defaults": {},
       "funcname": "write",
       "is_static_function": true,
-      "location": "TextEditor:872",
+      "location": "TextEditor:1089",
       "namespace": "TextEditor::CodePoint",
       "ov_cimguiname": "CodePoint_write",
       "ret": "size_t",
@@ -1358,7 +1568,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "DocPos",
-      "location": "TextEditor:45",
+      "location": "TextEditor:50",
       "namespace": "TextEditor::DocPos",
       "ov_cimguiname": "DocPos_DocPos_Nil",
       "signature": "()",
@@ -1382,7 +1592,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "DocPos",
-      "location": "TextEditor:48",
+      "location": "TextEditor:56",
       "namespace": "TextEditor::DocPos",
       "ov_cimguiname": "DocPos_DocPos_size_t",
       "signature": "(size_t,size_t)",
@@ -1402,7 +1612,7 @@
       "cimguiname": "DocPos_destroy",
       "defaults": {},
       "destructor": true,
-      "location": "TextEditor:45",
+      "location": "TextEditor:50",
       "ov_cimguiname": "DocPos_destroy",
       "ret": "void",
       "signature": "(DocPos*)",
@@ -1419,7 +1629,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "DocSelection",
-      "location": "TextEditor:64",
+      "location": "TextEditor:72",
       "namespace": "TextEditor::DocSelection",
       "ov_cimguiname": "DocSelection_DocSelection_Nil",
       "signature": "()",
@@ -1444,7 +1654,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "DocSelection",
-      "location": "TextEditor:67",
+      "location": "TextEditor:75",
       "namespace": "TextEditor::DocSelection",
       "ov_cimguiname": "DocSelection_DocSelection_DocPos",
       "signature": "(DocPos,DocPos)",
@@ -1464,7 +1674,7 @@
       "cimguiname": "DocSelection_destroy",
       "defaults": {},
       "destructor": true,
-      "location": "TextEditor:64",
+      "location": "TextEditor:72",
       "ov_cimguiname": "DocSelection_destroy",
       "ret": "void",
       "signature": "(DocSelection*)",
@@ -1525,7 +1735,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "Glyph",
-      "location": "TextEditor:604",
+      "location": "TextEditor:803",
       "namespace": "TextEditor::Glyph",
       "ov_cimguiname": "Glyph_Glyph_Nil",
       "signature": "()",
@@ -1545,7 +1755,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "Glyph",
-      "location": "TextEditor:607",
+      "location": "TextEditor:806",
       "namespace": "TextEditor::Glyph",
       "ov_cimguiname": "Glyph_Glyph_Wchar",
       "signature": "(ImWchar)",
@@ -1569,7 +1779,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "Glyph",
-      "location": "TextEditor:608",
+      "location": "TextEditor:807",
       "namespace": "TextEditor::Glyph",
       "ov_cimguiname": "Glyph_Glyph_WcharColor",
       "signature": "(ImWchar,Color)",
@@ -1589,7 +1799,7 @@
       "cimguiname": "Glyph_destroy",
       "defaults": {},
       "destructor": true,
-      "location": "TextEditor:604",
+      "location": "TextEditor:803",
       "ov_cimguiname": "Glyph_destroy",
       "ret": "void",
       "signature": "(Glyph*)",
@@ -1606,7 +1816,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "Iterator",
-      "location": "TextEditor:627",
+      "location": "TextEditor:826",
       "namespace": "TextEditor::Iterator",
       "ov_cimguiname": "Iterator_Iterator_Nil",
       "signature": "()",
@@ -1626,7 +1836,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "Iterator",
-      "location": "TextEditor:631",
+      "location": "TextEditor:830",
       "namespace": "TextEditor::Iterator",
       "ov_cimguiname": "Iterator_Iterator_GlyphPtr",
       "signature": "(Glyph*)",
@@ -1650,7 +1860,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "Iterator",
-      "location": "TextEditor:632",
+      "location": "TextEditor:831",
       "namespace": "TextEditor::Iterator",
       "ov_cimguiname": "Iterator_Iterator_GlyphPtrGlyphPtr",
       "signature": "(Glyph*,Glyph*)",
@@ -1670,7 +1880,7 @@
       "cimguiname": "Iterator_destroy",
       "defaults": {},
       "destructor": true,
-      "location": "TextEditor:627",
+      "location": "TextEditor:826",
       "ov_cimguiname": "Iterator_destroy",
       "ret": "void",
       "signature": "(Iterator*)",
@@ -1691,7 +1901,7 @@
       "cimguiname": "Iterator_hasPrevious",
       "defaults": {},
       "funcname": "hasPrevious",
-      "location": "TextEditor:653",
+      "location": "TextEditor:852",
       "namespace": "TextEditor::Iterator",
       "ov_cimguiname": "Iterator_hasPrevious",
       "ret": "bool",
@@ -1713,12 +1923,159 @@
       "cimguiname": "Iterator_previous",
       "defaults": {},
       "funcname": "previous",
-      "location": "TextEditor:654",
+      "location": "TextEditor:853",
       "namespace": "TextEditor::Iterator",
       "ov_cimguiname": "Iterator_previous",
       "ret": "ImWchar",
       "signature": "()const",
       "stname": "Iterator"
+    }
+  ],
+  "KeyMapping_KeyMapping": [
+    {
+      "args": "()",
+      "argsT": [],
+      "argsoriginal": "()",
+      "call_args": "()",
+      "cimguiname": "KeyMapping_KeyMapping",
+      "constructor": true,
+      "defaults": {},
+      "funcname": "KeyMapping",
+      "location": "TextEditor:703",
+      "namespace": "TextEditor::KeyMapping",
+      "ov_cimguiname": "KeyMapping_KeyMapping_Nil",
+      "signature": "()",
+      "stname": "KeyMapping"
+    },
+    {
+      "args": "(ImGuiKeyChord keychord,ImGuiInputFlags flags,Function function)",
+      "argsT": [
+        {
+          "name": "keychord",
+          "type": "ImGuiKeyChord"
+        },
+        {
+          "name": "flags",
+          "type": "ImGuiInputFlags"
+        },
+        {
+          "name": "function",
+          "type": "Function"
+        }
+      ],
+      "argsoriginal": "(ImGuiKeyChord keychord,ImGuiInputFlags flags,Function function)",
+      "call_args": "(keychord,flags,function)",
+      "cimguiname": "KeyMapping_KeyMapping",
+      "constructor": true,
+      "defaults": {},
+      "funcname": "KeyMapping",
+      "location": "TextEditor:706",
+      "namespace": "TextEditor::KeyMapping",
+      "ov_cimguiname": "KeyMapping_KeyMapping_KeyChord",
+      "signature": "(ImGuiKeyChord,ImGuiInputFlags,Function)",
+      "stname": "KeyMapping"
+    }
+  ],
+  "KeyMapping_destroy": [
+    {
+      "args": "(KeyMapping* self)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "KeyMapping*"
+        }
+      ],
+      "call_args": "(self)",
+      "cimguiname": "KeyMapping_destroy",
+      "defaults": {},
+      "destructor": true,
+      "location": "TextEditor:703",
+      "ov_cimguiname": "KeyMapping_destroy",
+      "ret": "void",
+      "signature": "(KeyMapping*)",
+      "stname": "KeyMapping"
+    }
+  ],
+  "KeyMappings_deleteMapping": [
+    {
+      "args": "(KeyMappings* self,ImGuiKeyChord keychord)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "KeyMappings*"
+        },
+        {
+          "name": "keychord",
+          "type": "ImGuiKeyChord"
+        }
+      ],
+      "argsoriginal": "(ImGuiKeyChord keychord)",
+      "call_args": "(keychord)",
+      "cimguiname": "KeyMappings_deleteMapping",
+      "defaults": {},
+      "funcname": "deleteMapping",
+      "location": "TextEditor:721",
+      "namespace": "TextEditor::KeyMappings",
+      "ov_cimguiname": "KeyMappings_deleteMapping",
+      "ret": "void",
+      "signature": "(ImGuiKeyChord)",
+      "stname": "KeyMappings"
+    }
+  ],
+  "KeyMappings_insertMapping": [
+    {
+      "args": "(KeyMappings* self,ImGuiKeyChord keychord,bool repeat,Function function)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "KeyMappings*"
+        },
+        {
+          "name": "keychord",
+          "type": "ImGuiKeyChord"
+        },
+        {
+          "name": "repeat",
+          "type": "bool"
+        },
+        {
+          "name": "function",
+          "type": "Function"
+        }
+      ],
+      "argsoriginal": "(ImGuiKeyChord keychord,bool repeat,Function function)",
+      "call_args": "(keychord,repeat,function)",
+      "cimguiname": "KeyMappings_insertMapping",
+      "defaults": {},
+      "funcname": "insertMapping",
+      "location": "TextEditor:720",
+      "namespace": "TextEditor::KeyMappings",
+      "ov_cimguiname": "KeyMappings_insertMapping",
+      "ret": "void",
+      "signature": "(ImGuiKeyChord,bool,Function)",
+      "stname": "KeyMappings"
+    }
+  ],
+  "KeyMappings_setDefaults": [
+    {
+      "args": "(KeyMappings* self)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "KeyMappings*"
+        }
+      ],
+      "argsoriginal": "()",
+      "call_args": "()",
+      "cimguiname": "KeyMappings_setDefaults",
+      "defaults": {},
+      "funcname": "setDefaults",
+      "location": "TextEditor:717",
+      "namespace": "TextEditor::KeyMappings",
+      "ov_cimguiname": "KeyMappings_setDefaults",
+      "ret": "void",
+      "signature": "()",
+      "stname": "KeyMappings"
     }
   ],
   "Palette_Palette": [
@@ -1802,7 +2159,7 @@
       "cimguiname": "Palette_get",
       "defaults": {},
       "funcname": "get",
-      "location": "TextEditor:584",
+      "location": "TextEditor:780",
       "namespace": "TextEditor::Palette",
       "ov_cimguiname": "Palette_get",
       "ret": "ImU32",
@@ -1870,7 +2227,7 @@
       "cimguiname": "TextDiff_GetLanguage",
       "defaults": {},
       "funcname": "GetLanguage",
-      "location": "TextDiff:45",
+      "location": "TextDiff:47",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_GetLanguage",
       "ret": "const Language*",
@@ -1914,7 +2271,7 @@
       "cimguiname": "TextDiff_GetPalette",
       "defaults": {},
       "funcname": "GetPalette",
-      "location": "TextDiff:49",
+      "location": "TextDiff:51",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_GetPalette",
       "ret": "const Palette*",
@@ -1967,6 +2324,28 @@
       "stname": "TextDiff"
     }
   ],
+  "TextDiff_IsShortTabsEnabled": [
+    {
+      "args": "(TextDiff* self)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextDiff*"
+        }
+      ],
+      "argsoriginal": "()",
+      "call_args": "()",
+      "cimguiname": "TextDiff_IsShortTabsEnabled",
+      "defaults": {},
+      "funcname": "IsShortTabsEnabled",
+      "location": "TextDiff:43",
+      "namespace": "TextDiff",
+      "ov_cimguiname": "TextDiff_IsShortTabsEnabled",
+      "ret": "bool",
+      "signature": "()const",
+      "stname": "TextDiff"
+    }
+  ],
   "TextDiff_IsShowScrollbarMiniMapEnabled": [
     {
       "args": "(TextDiff* self)",
@@ -1981,7 +2360,7 @@
       "cimguiname": "TextDiff_IsShowScrollbarMiniMapEnabled",
       "defaults": {},
       "funcname": "IsShowScrollbarMiniMapEnabled",
-      "location": "TextDiff:43",
+      "location": "TextDiff:45",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_IsShowScrollbarMiniMapEnabled",
       "ret": "bool",
@@ -2112,7 +2491,7 @@
         "windowFlags": "ImGuiWindowFlags_NoMove"
       },
       "funcname": "Render",
-      "location": "TextDiff:61",
+      "location": "TextDiff:63",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_Render",
       "ret": "void",
@@ -2142,7 +2521,7 @@
       "cimguiname": "TextDiff_SetColors",
       "defaults": {},
       "funcname": "SetColors",
-      "location": "TextDiff:46",
+      "location": "TextDiff:48",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_SetColors",
       "ret": "void",
@@ -2164,7 +2543,7 @@
       "cimguiname": "TextDiff_SetFocus",
       "defaults": {},
       "funcname": "SetFocus",
-      "location": "TextDiff:52",
+      "location": "TextDiff:54",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_SetFocus",
       "ret": "void",
@@ -2190,7 +2569,7 @@
       "cimguiname": "TextDiff_SetLanguage",
       "defaults": {},
       "funcname": "SetLanguage",
-      "location": "TextDiff:44",
+      "location": "TextDiff:46",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_SetLanguage",
       "ret": "void",
@@ -2243,11 +2622,37 @@
       "cimguiname": "TextDiff_SetPalette",
       "defaults": {},
       "funcname": "SetPalette",
-      "location": "TextDiff:48",
+      "location": "TextDiff:50",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_SetPalette",
       "ret": "void",
       "signature": "(const Palette)",
+      "stname": "TextDiff"
+    }
+  ],
+  "TextDiff_SetShortTabsEnabled": [
+    {
+      "args": "(TextDiff* self,bool value)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextDiff*"
+        },
+        {
+          "name": "value",
+          "type": "bool"
+        }
+      ],
+      "argsoriginal": "(bool value)",
+      "call_args": "(value)",
+      "cimguiname": "TextDiff_SetShortTabsEnabled",
+      "defaults": {},
+      "funcname": "SetShortTabsEnabled",
+      "location": "TextDiff:42",
+      "namespace": "TextDiff",
+      "ov_cimguiname": "TextDiff_SetShortTabsEnabled",
+      "ret": "void",
+      "signature": "(bool)",
       "stname": "TextDiff"
     }
   ],
@@ -2269,7 +2674,7 @@
       "cimguiname": "TextDiff_SetShowScrollbarMiniMapEnabled",
       "defaults": {},
       "funcname": "SetShowScrollbarMiniMapEnabled",
-      "location": "TextDiff:42",
+      "location": "TextDiff:44",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_SetShowScrollbarMiniMapEnabled",
       "ret": "void",
@@ -2429,7 +2834,7 @@
       "cimguiname": "TextDiff_SetText",
       "defaults": {},
       "funcname": "SetText",
-      "location": "TextDiff:55",
+      "location": "TextDiff:57",
       "namespace": "TextDiff",
       "ov_cimguiname": "TextDiff_SetText",
       "ret": "void",
@@ -2534,7 +2939,7 @@
       "cimguiname": "TextEditor_AddMarker",
       "defaults": {},
       "funcname": "AddMarker",
-      "location": "TextEditor:343",
+      "location": "TextEditor:454",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_AddMarker",
       "ret": "void",
@@ -2562,7 +2967,7 @@
         "wholeWord": "false"
       },
       "funcname": "AddNextOccurrence",
-      "location": "TextEditor:236",
+      "location": "TextEditor:314",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_AddNextOccurrence",
       "ret": "void",
@@ -2612,7 +3017,7 @@
         "tooltip": "std::string_view()"
       },
       "funcname": "AddSquiggle",
-      "location": "TextEditor:357",
+      "location": "TextEditor:468",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_AddSquiggle",
       "ret": "void",
@@ -2634,7 +3039,7 @@
       "cimguiname": "TextEditor_AllCursorsHaveSelection",
       "defaults": {},
       "funcname": "AllCursorsHaveSelection",
-      "location": "TextEditor:239",
+      "location": "TextEditor:317",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_AllCursorsHaveSelection",
       "ret": "bool",
@@ -2656,11 +3061,46 @@
       "cimguiname": "TextEditor_AnyCursorHasSelection",
       "defaults": {},
       "funcname": "AnyCursorHasSelection",
-      "location": "TextEditor:238",
+      "location": "TextEditor:316",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_AnyCursorHasSelection",
       "ret": "bool",
       "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_ApplyChanges": [
+    {
+      "args": "(TextEditor* self,const Changes* changes,std::optional_DocPos cursor)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "changes",
+          "reftoptr": true,
+          "type": "const Changes*"
+        },
+        {
+          "name": "cursor",
+          "template_orig": "std::optional<DocPos> cursor=std::nullopt",
+          "type": "std::optional_DocPos"
+        }
+      ],
+      "argsoriginal": "(const Changes& changes,std::optional<DocPos> cursor=std::nullopt)",
+      "call_args": "(*changes,cursor)",
+      "cimguiname": "TextEditor_ApplyChanges",
+      "defaults": {
+        "cursor": "std::nullopt"
+      },
+      "funcname": "ApplyChanges",
+      "location": "TextEditor:273",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_ApplyChanges",
+      "ret": "void",
+      "signature": "(const Changes*,std::optional_DocPos)",
+      "skipped": true,
       "stname": "TextEditor"
     }
   ],
@@ -2678,7 +3118,7 @@
       "cimguiname": "TextEditor_CanRedo",
       "defaults": {},
       "funcname": "CanRedo",
-      "location": "TextEditor:225",
+      "location": "TextEditor:299",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_CanRedo",
       "ret": "bool",
@@ -2700,7 +3140,7 @@
       "cimguiname": "TextEditor_CanUndo",
       "defaults": {},
       "funcname": "CanUndo",
-      "location": "TextEditor:224",
+      "location": "TextEditor:298",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_CanUndo",
       "ret": "bool",
@@ -2722,7 +3162,7 @@
       "cimguiname": "TextEditor_ClearChangeCallback",
       "defaults": {},
       "funcname": "ClearChangeCallback",
-      "location": "TextEditor:371",
+      "location": "TextEditor:482",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearChangeCallback",
       "ret": "void",
@@ -2744,7 +3184,7 @@
       "cimguiname": "TextEditor_ClearCursors",
       "defaults": {},
       "funcname": "ClearCursors",
-      "location": "TextEditor:243",
+      "location": "TextEditor:321",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearCursors",
       "ret": "void",
@@ -2766,7 +3206,7 @@
       "cimguiname": "TextEditor_ClearCustomCaretRenderer",
       "defaults": {},
       "funcname": "ClearCustomCaretRenderer",
-      "location": "TextEditor:461",
+      "location": "TextEditor:558",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearCustomCaretRenderer",
       "ret": "void",
@@ -2788,7 +3228,7 @@
       "cimguiname": "TextEditor_ClearCustomLineNumberRenderer",
       "defaults": {},
       "funcname": "ClearCustomLineNumberRenderer",
-      "location": "TextEditor:492",
+      "location": "TextEditor:589",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearCustomLineNumberRenderer",
       "ret": "void",
@@ -2810,7 +3250,7 @@
       "cimguiname": "TextEditor_ClearDeletor",
       "defaults": {},
       "funcname": "ClearDeletor",
-      "location": "TextEditor:404",
+      "location": "TextEditor:501",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearDeletor",
       "ret": "void",
@@ -2832,7 +3272,7 @@
       "cimguiname": "TextEditor_ClearInsertor",
       "defaults": {},
       "funcname": "ClearInsertor",
-      "location": "TextEditor:400",
+      "location": "TextEditor:497",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearInsertor",
       "ret": "void",
@@ -2854,7 +3294,7 @@
       "cimguiname": "TextEditor_ClearLineDecorator",
       "defaults": {},
       "funcname": "ClearLineDecorator",
-      "location": "TextEditor:433",
+      "location": "TextEditor:530",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearLineDecorator",
       "ret": "void",
@@ -2876,7 +3316,7 @@
       "cimguiname": "TextEditor_ClearLineNumberContextMenuCallback",
       "defaults": {},
       "funcname": "ClearLineNumberContextMenuCallback",
-      "location": "TextEditor:506",
+      "location": "TextEditor:603",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearLineNumberContextMenuCallback",
       "ret": "void",
@@ -2898,7 +3338,7 @@
       "cimguiname": "TextEditor_ClearMarkers",
       "defaults": {},
       "funcname": "ClearMarkers",
-      "location": "TextEditor:344",
+      "location": "TextEditor:455",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearMarkers",
       "ret": "void",
@@ -2929,7 +3369,7 @@
       "cimguiname": "TextEditor_ClearSquiggles",
       "defaults": {},
       "funcname": "ClearSquiggles",
-      "location": "TextEditor:358",
+      "location": "TextEditor:469",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearSquiggles_DocPos",
       "ret": "void",
@@ -2953,7 +3393,7 @@
       "cimguiname": "TextEditor_ClearSquiggles",
       "defaults": {},
       "funcname": "ClearSquiggles",
-      "location": "TextEditor:359",
+      "location": "TextEditor:470",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearSquiggles_size_t",
       "ret": "void",
@@ -2973,7 +3413,7 @@
       "cimguiname": "TextEditor_ClearSquiggles",
       "defaults": {},
       "funcname": "ClearSquiggles",
-      "location": "TextEditor:360",
+      "location": "TextEditor:471",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearSquiggles_Nil",
       "ret": "void",
@@ -2995,7 +3435,7 @@
       "cimguiname": "TextEditor_ClearText",
       "defaults": {},
       "funcname": "ClearText",
-      "location": "TextEditor:202",
+      "location": "TextEditor:276",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearText",
       "ret": "void",
@@ -3017,7 +3457,7 @@
       "cimguiname": "TextEditor_ClearTextContextMenuCallback",
       "defaults": {},
       "funcname": "ClearTextContextMenuCallback",
-      "location": "TextEditor:510",
+      "location": "TextEditor:607",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearTextContextMenuCallback",
       "ret": "void",
@@ -3039,7 +3479,7 @@
       "cimguiname": "TextEditor_ClearTextHoverCallback",
       "defaults": {},
       "funcname": "ClearTextHoverCallback",
-      "location": "TextEditor:514",
+      "location": "TextEditor:611",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearTextHoverCallback",
       "ret": "void",
@@ -3061,7 +3501,7 @@
       "cimguiname": "TextEditor_ClearTransactionCallback",
       "defaults": {},
       "funcname": "ClearTransactionCallback",
-      "location": "TextEditor:393",
+      "location": "TextEditor:490",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ClearTransactionCallback",
       "ret": "void",
@@ -3083,7 +3523,7 @@
       "cimguiname": "TextEditor_CloseFindReplaceWindow",
       "defaults": {},
       "funcname": "CloseFindReplaceWindow",
-      "location": "TextEditor:328",
+      "location": "TextEditor:436",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_CloseFindReplaceWindow",
       "ret": "void",
@@ -3105,7 +3545,7 @@
       "cimguiname": "TextEditor_Copy",
       "defaults": {},
       "funcname": "Copy",
-      "location": "TextEditor:220",
+      "location": "TextEditor:294",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_Copy",
       "ret": "void",
@@ -3127,7 +3567,7 @@
       "cimguiname": "TextEditor_CurrentCursorHasSelection",
       "defaults": {},
       "funcname": "CurrentCursorHasSelection",
-      "location": "TextEditor:242",
+      "location": "TextEditor:320",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_CurrentCursorHasSelection",
       "ret": "bool",
@@ -3153,7 +3593,7 @@
       "cimguiname": "TextEditor_CursorHasSelection",
       "defaults": {},
       "funcname": "CursorHasSelection",
-      "location": "TextEditor:240",
+      "location": "TextEditor:318",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_CursorHasSelection",
       "ret": "bool",
@@ -3175,7 +3615,7 @@
       "cimguiname": "TextEditor_Cut",
       "defaults": {},
       "funcname": "Cut",
-      "location": "TextEditor:219",
+      "location": "TextEditor:293",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_Cut",
       "ret": "void",
@@ -3197,7 +3637,7 @@
       "cimguiname": "TextEditor_DeindentLines",
       "defaults": {},
       "funcname": "DeindentLines",
-      "location": "TextEditor:531",
+      "location": "TextEditor:628",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_DeindentLines",
       "ret": "void",
@@ -3225,7 +3665,7 @@
       "conv": "ImVec2",
       "defaults": {},
       "funcname": "DocPos2ScreenPos",
-      "location": "TextEditor:304",
+      "location": "TextEditor:414",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_DocPos2ScreenPos",
@@ -3254,12 +3694,34 @@
       "conv": "VisPos",
       "defaults": {},
       "funcname": "DocPos2VisPos",
-      "location": "TextEditor:299",
+      "location": "TextEditor:409",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_DocPos2VisPos",
       "ret": "VisPos_c",
       "signature": "(DocPos)const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_EndTransactionAggregation": [
+    {
+      "args": "(TextEditor* self)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        }
+      ],
+      "argsoriginal": "()",
+      "call_args": "()",
+      "cimguiname": "TextEditor_EndTransactionAggregation",
+      "defaults": {},
+      "funcname": "EndTransactionAggregation",
+      "location": "TextEditor:304",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_EndTransactionAggregation",
+      "ret": "void",
+      "signature": "()",
       "stname": "TextEditor"
     }
   ],
@@ -3283,7 +3745,7 @@
       "cimguiname": "TextEditor_FilterLines",
       "defaults": {},
       "funcname": "FilterLines",
-      "location": "TextEditor:541",
+      "location": "TextEditor:638",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_FilterLines",
       "ret": "void",
@@ -3311,7 +3773,7 @@
       "cimguiname": "TextEditor_FilterSelections",
       "defaults": {},
       "funcname": "FilterSelections",
-      "location": "TextEditor:535",
+      "location": "TextEditor:632",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_FilterSelections",
       "ret": "void",
@@ -3333,7 +3795,7 @@
       "cimguiname": "TextEditor_FindAll",
       "defaults": {},
       "funcname": "FindAll",
-      "location": "TextEditor:331",
+      "location": "TextEditor:439",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_FindAll",
       "ret": "void",
@@ -3355,7 +3817,7 @@
       "cimguiname": "TextEditor_FindNext",
       "defaults": {},
       "funcname": "FindNext",
-      "location": "TextEditor:330",
+      "location": "TextEditor:438",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_FindNext",
       "ret": "void",
@@ -3365,7 +3827,7 @@
   ],
   "TextEditor_FindWordEnd": [
     {
-      "args": "(TextEditor* self,DocPos_c pos,bool wordOnly)",
+      "args": "(TextEditor* self,DocPos_c pos)",
       "argsT": [
         {
           "name": "self",
@@ -3374,33 +3836,27 @@
         {
           "name": "pos",
           "type": "DocPos"
-        },
-        {
-          "name": "wordOnly",
-          "type": "bool"
         }
       ],
-      "argsoriginal": "(DocPos pos,bool wordOnly=false)",
-      "call_args": "(pos,wordOnly)",
-      "call_args_conv": "(ConvertToCPP_DocPos(pos),wordOnly)",
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
       "cimguiname": "TextEditor_FindWordEnd",
       "conv": "DocPos",
-      "defaults": {
-        "wordOnly": "false"
-      },
+      "defaults": {},
       "funcname": "FindWordEnd",
-      "location": "TextEditor:316",
+      "location": "TextEditor:424",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_FindWordEnd",
       "ret": "DocPos_c",
-      "signature": "(DocPos,bool)const",
+      "signature": "(DocPos)const",
       "stname": "TextEditor"
     }
   ],
   "TextEditor_FindWordStart": [
     {
-      "args": "(TextEditor* self,DocPos_c pos,bool wordOnly)",
+      "args": "(TextEditor* self,DocPos_c pos)",
       "argsT": [
         {
           "name": "self",
@@ -3409,27 +3865,21 @@
         {
           "name": "pos",
           "type": "DocPos"
-        },
-        {
-          "name": "wordOnly",
-          "type": "bool"
         }
       ],
-      "argsoriginal": "(DocPos pos,bool wordOnly=false)",
-      "call_args": "(pos,wordOnly)",
-      "call_args_conv": "(ConvertToCPP_DocPos(pos),wordOnly)",
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
       "cimguiname": "TextEditor_FindWordStart",
       "conv": "DocPos",
-      "defaults": {
-        "wordOnly": "false"
-      },
+      "defaults": {},
       "funcname": "FindWordStart",
-      "location": "TextEditor:315",
+      "location": "TextEditor:423",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_FindWordStart",
       "ret": "DocPos_c",
-      "signature": "(DocPos,bool)const",
+      "signature": "(DocPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -3451,11 +3901,94 @@
       "cimguiname": "TextEditor_FoldAroundLine",
       "defaults": {},
       "funcname": "FoldAroundLine",
-      "location": "TextEditor:518",
+      "location": "TextEditor:615",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_FoldAroundLine",
       "ret": "void",
       "signature": "(size_t)",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetCodePoint": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetCodePoint",
+      "defaults": {},
+      "funcname": "GetCodePoint",
+      "location": "TextEditor:215",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_GetCodePoint",
+      "ret": "ImWchar",
+      "signature": "(DocPos)const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetColor": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetColor",
+      "defaults": {},
+      "funcname": "GetColor",
+      "location": "TextEditor:792",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_GetColor",
+      "ret": "Color",
+      "signature": "(DocPos)const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetComment": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetComment",
+      "defaults": {},
+      "funcname": "GetComment",
+      "location": "TextEditor:359",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetComment",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
+      "stdret": "std::",
       "stname": "TextEditor"
     }
   ],
@@ -3474,7 +4007,7 @@
       "conv": "DocPos",
       "defaults": {},
       "funcname": "GetCurrentCursorPosition",
-      "location": "TextEditor:249",
+      "location": "TextEditor:327",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_GetCurrentCursorPosition",
@@ -3498,7 +4031,7 @@
       "conv": "DocSelection",
       "defaults": {},
       "funcname": "GetCurrentCursorSelection",
-      "location": "TextEditor:252",
+      "location": "TextEditor:330",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_GetCurrentCursorSelection",
@@ -3526,7 +4059,7 @@
       "conv": "DocPos",
       "defaults": {},
       "funcname": "GetCursorPosition",
-      "location": "TextEditor:247",
+      "location": "TextEditor:325",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_GetCursorPosition",
@@ -3554,7 +4087,7 @@
       "conv": "DocSelection",
       "defaults": {},
       "funcname": "GetCursorSelection",
-      "location": "TextEditor:250",
+      "location": "TextEditor:328",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_GetCursorSelection",
@@ -3581,7 +4114,7 @@
       "cimguiname": "TextEditor_GetCursorText",
       "defaults": {},
       "funcname": "GetCursorText",
-      "location": "TextEditor:194",
+      "location": "TextEditor:212",
       "namespace": "TextEditor",
       "nonUDT": "string",
       "ov_cimguiname": "TextEditor_GetCursorText",
@@ -3601,12 +4134,41 @@
       "defaults": {},
       "funcname": "GetDarkPalette",
       "is_static_function": true,
-      "location": "TextEditor:592",
+      "location": "TextEditor:788",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetDarkPalette",
       "ret": "const Palette*",
       "retref": "&",
       "signature": "()",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetDeclaration": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetDeclaration",
+      "defaults": {},
+      "funcname": "GetDeclaration",
+      "location": "TextEditor:353",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetDeclaration",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
+      "stdret": "std::",
       "stname": "TextEditor"
     }
   ],
@@ -3624,7 +4186,7 @@
       "cimguiname": "TextEditor_GetDecorationLeftMargin",
       "defaults": {},
       "funcname": "GetDecorationLeftMargin",
-      "location": "TextEditor:145",
+      "location": "TextEditor:153",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetDecorationLeftMargin",
       "ret": "size_t",
@@ -3642,7 +4204,7 @@
       "defaults": {},
       "funcname": "GetDefaultPalette",
       "is_static_function": true,
-      "location": "TextEditor:590",
+      "location": "TextEditor:786",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetDefaultPalette",
       "ret": "Palette*",
@@ -3671,7 +4233,7 @@
       "conv": "DocPos",
       "defaults": {},
       "funcname": "GetDocPosAtMousePos",
-      "location": "TextEditor:257",
+      "location": "TextEditor:335",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_GetDocPosAtMousePos",
@@ -3694,7 +4256,7 @@
       "cimguiname": "TextEditor_GetFirstVisibleColumn",
       "defaults": {},
       "funcname": "GetFirstVisibleColumn",
-      "location": "TextEditor:270",
+      "location": "TextEditor:372",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetFirstVisibleColumn",
       "ret": "size_t",
@@ -3716,7 +4278,7 @@
       "cimguiname": "TextEditor_GetFirstVisibleRow",
       "defaults": {},
       "funcname": "GetFirstVisibleRow",
-      "location": "TextEditor:268",
+      "location": "TextEditor:370",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetFirstVisibleRow",
       "ret": "size_t",
@@ -3738,11 +4300,92 @@
       "cimguiname": "TextEditor_GetGlyphWidth",
       "defaults": {},
       "funcname": "GetGlyphWidth",
-      "location": "TextEditor:296",
+      "location": "TextEditor:398",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetGlyphWidth",
       "ret": "float",
       "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetIdentifier": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetIdentifier",
+      "defaults": {},
+      "funcname": "GetIdentifier",
+      "location": "TextEditor:354",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetIdentifier",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
+      "stdret": "std::",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetKeyMappings": [
+    {
+      "args": "(TextEditor* self)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        }
+      ],
+      "argsoriginal": "()",
+      "call_args": "()",
+      "cimguiname": "TextEditor_GetKeyMappings",
+      "defaults": {},
+      "funcname": "GetKeyMappings",
+      "location": "TextEditor:738",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_GetKeyMappings",
+      "ret": "const KeyMappings*",
+      "retref": "&",
+      "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetKeyword": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetKeyword",
+      "defaults": {},
+      "funcname": "GetKeyword",
+      "location": "TextEditor:352",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetKeyword",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
+      "stdret": "std::",
       "stname": "TextEditor"
     }
   ],
@@ -3760,7 +4403,7 @@
       "cimguiname": "TextEditor_GetLanguage",
       "defaults": {},
       "funcname": "GetLanguage",
-      "location": "TextEditor:746",
+      "location": "TextEditor:971",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetLanguage",
       "ret": "const Language*",
@@ -3782,7 +4425,7 @@
       "cimguiname": "TextEditor_GetLanguageName",
       "defaults": {},
       "funcname": "GetLanguageName",
-      "location": "TextEditor:748",
+      "location": "TextEditor:973",
       "namespace": "TextEditor",
       "nonUDT": "string",
       "ov_cimguiname": "TextEditor_GetLanguageName",
@@ -3806,7 +4449,7 @@
       "cimguiname": "TextEditor_GetLastVisibleColumn",
       "defaults": {},
       "funcname": "GetLastVisibleColumn",
-      "location": "TextEditor:271",
+      "location": "TextEditor:373",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetLastVisibleColumn",
       "ret": "size_t",
@@ -3828,7 +4471,7 @@
       "cimguiname": "TextEditor_GetLastVisibleRow",
       "defaults": {},
       "funcname": "GetLastVisibleRow",
-      "location": "TextEditor:269",
+      "location": "TextEditor:371",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetLastVisibleRow",
       "ret": "size_t",
@@ -3850,7 +4493,7 @@
       "cimguiname": "TextEditor_GetLeftMargin",
       "defaults": {},
       "funcname": "GetLeftMargin",
-      "location": "TextEditor:143",
+      "location": "TextEditor:151",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetLeftMargin",
       "ret": "size_t",
@@ -3868,12 +4511,68 @@
       "defaults": {},
       "funcname": "GetLightPalette",
       "is_static_function": true,
-      "location": "TextEditor:593",
+      "location": "TextEditor:789",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetLightPalette",
       "ret": "const Palette*",
       "retref": "&",
       "signature": "()",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetLineCodePoints": [
+    {
+      "args": "(TextEditor* self,size_t line)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "line",
+          "type": "size_t"
+        }
+      ],
+      "argsoriginal": "(size_t line)",
+      "call_args": "(line)",
+      "cimguiname": "TextEditor_GetLineCodePoints",
+      "defaults": {},
+      "funcname": "GetLineCodePoints",
+      "location": "TextEditor:214",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_GetLineCodePoints",
+      "ret": "vector<ImWchar>",
+      "signature": "(size_t)const",
+      "skipped": true,
+      "stdret": "std::",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetLineColors": [
+    {
+      "args": "(TextEditor* self,size_t line)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "line",
+          "type": "size_t"
+        }
+      ],
+      "argsoriginal": "(size_t line)",
+      "call_args": "(line)",
+      "cimguiname": "TextEditor_GetLineColors",
+      "defaults": {},
+      "funcname": "GetLineColors",
+      "location": "TextEditor:791",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_GetLineColors",
+      "ret": "vector<Color>",
+      "signature": "(size_t)const",
+      "skipped": true,
+      "stdret": "std::",
       "stname": "TextEditor"
     }
   ],
@@ -3891,7 +4590,7 @@
       "cimguiname": "TextEditor_GetLineCount",
       "defaults": {},
       "funcname": "GetLineCount",
-      "location": "TextEditor:206",
+      "location": "TextEditor:280",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetLineCount",
       "ret": "size_t",
@@ -3913,7 +4612,7 @@
       "cimguiname": "TextEditor_GetLineHeight",
       "defaults": {},
       "funcname": "GetLineHeight",
-      "location": "TextEditor:295",
+      "location": "TextEditor:397",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetLineHeight",
       "ret": "float",
@@ -3935,7 +4634,7 @@
       "cimguiname": "TextEditor_GetLineSpacing",
       "defaults": {},
       "funcname": "GetLineSpacing",
-      "location": "TextEditor:100",
+      "location": "TextEditor:108",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetLineSpacing",
       "ret": "float",
@@ -3961,7 +4660,7 @@
       "cimguiname": "TextEditor_GetLineText",
       "defaults": {},
       "funcname": "GetLineText",
-      "location": "TextEditor:195",
+      "location": "TextEditor:213",
       "namespace": "TextEditor",
       "nonUDT": "string",
       "ov_cimguiname": "TextEditor_GetLineText",
@@ -3986,7 +4685,7 @@
       "conv": "DocPos",
       "defaults": {},
       "funcname": "GetMainCursorPosition",
-      "location": "TextEditor:248",
+      "location": "TextEditor:326",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_GetMainCursorPosition",
@@ -4010,7 +4709,7 @@
       "conv": "DocSelection",
       "defaults": {},
       "funcname": "GetMainCursorSelection",
-      "location": "TextEditor:251",
+      "location": "TextEditor:329",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_GetMainCursorSelection",
@@ -4033,11 +4732,40 @@
       "cimguiname": "TextEditor_GetMiniMapColumns",
       "defaults": {},
       "funcname": "GetMiniMapColumns",
-      "location": "TextEditor:122",
+      "location": "TextEditor:130",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetMiniMapColumns",
       "ret": "size_t",
       "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetNumber": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetNumber",
+      "defaults": {},
+      "funcname": "GetNumber",
+      "location": "TextEditor:355",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetNumber",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
+      "stdret": "std::",
       "stname": "TextEditor"
     }
   ],
@@ -4055,7 +4783,7 @@
       "cimguiname": "TextEditor_GetNumberOfCursors",
       "defaults": {},
       "funcname": "GetNumberOfCursors",
-      "location": "TextEditor:246",
+      "location": "TextEditor:324",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetNumberOfCursors",
       "ret": "size_t",
@@ -4077,12 +4805,70 @@
       "cimguiname": "TextEditor_GetPalette",
       "defaults": {},
       "funcname": "GetPalette",
-      "location": "TextEditor:588",
+      "location": "TextEditor:784",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetPalette",
       "ret": "const Palette*",
       "retref": "&",
       "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetPunctuation": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetPunctuation",
+      "defaults": {},
+      "funcname": "GetPunctuation",
+      "location": "TextEditor:358",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetPunctuation",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
+      "stdret": "std::",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetQualifiedIdentifier": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetQualifiedIdentifier",
+      "defaults": {},
+      "funcname": "GetQualifiedIdentifier",
+      "location": "TextEditor:360",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetQualifiedIdentifier",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
+      "stdret": "std::",
       "stname": "TextEditor"
     }
   ],
@@ -4096,7 +4882,7 @@
       "defaults": {},
       "funcname": "GetRegisteredLanguages",
       "is_static_function": true,
-      "location": "TextEditor:763",
+      "location": "TextEditor:988",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetRegisteredLanguages",
       "ret": "const string>",
@@ -4128,7 +4914,7 @@
       "cimguiname": "TextEditor_GetSectionText",
       "defaults": {},
       "funcname": "GetSectionText",
-      "location": "TextEditor:192",
+      "location": "TextEditor:210",
       "namespace": "TextEditor",
       "nonUDT": "string",
       "ov_cimguiname": "TextEditor_GetSectionText_DocPos",
@@ -4155,12 +4941,41 @@
       "cimguiname": "TextEditor_GetSectionText",
       "defaults": {},
       "funcname": "GetSectionText",
-      "location": "TextEditor:193",
+      "location": "TextEditor:211",
       "namespace": "TextEditor",
       "nonUDT": "string",
       "ov_cimguiname": "TextEditor_GetSectionText_DocSelection",
       "ret": "const char*",
       "signature": "(const DocSelection)const",
+      "stdret": "std::",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetString": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetString",
+      "defaults": {},
+      "funcname": "GetString",
+      "location": "TextEditor:356",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetString",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
       "stdret": "std::",
       "stname": "TextEditor"
     }
@@ -4179,7 +4994,7 @@
       "cimguiname": "TextEditor_GetTabSize",
       "defaults": {},
       "funcname": "GetTabSize",
-      "location": "TextEditor:96",
+      "location": "TextEditor:104",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetTabSize",
       "ret": "size_t",
@@ -4201,7 +5016,7 @@
       "cimguiname": "TextEditor_GetText",
       "defaults": {},
       "funcname": "GetText",
-      "location": "TextEditor:177",
+      "location": "TextEditor:195",
       "namespace": "TextEditor",
       "nonUDT": "string",
       "ov_cimguiname": "TextEditor_GetText",
@@ -4225,7 +5040,7 @@
       "cimguiname": "TextEditor_GetTextAsU16String",
       "defaults": {},
       "funcname": "GetTextAsU16String",
-      "location": "TextEditor:185",
+      "location": "TextEditor:203",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetTextAsU16String",
       "ret": "u16string",
@@ -4249,7 +5064,7 @@
       "cimguiname": "TextEditor_GetTextAsWstring",
       "defaults": {},
       "funcname": "GetTextAsWstring",
-      "location": "TextEditor:184",
+      "location": "TextEditor:202",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetTextAsWstring",
       "ret": "wstring",
@@ -4273,7 +5088,7 @@
       "cimguiname": "TextEditor_GetTextLeftMargin",
       "defaults": {},
       "funcname": "GetTextLeftMargin",
-      "location": "TextEditor:147",
+      "location": "TextEditor:155",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetTextLeftMargin",
       "ret": "size_t",
@@ -4358,7 +5173,7 @@
       "cimguiname": "TextEditor_GetUndoIndex",
       "defaults": {},
       "funcname": "GetUndoIndex",
-      "location": "TextEditor:226",
+      "location": "TextEditor:300",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetUndoIndex",
       "ret": "size_t",
@@ -4384,11 +5199,69 @@
       "cimguiname": "TextEditor_GetUserData",
       "defaults": {},
       "funcname": "GetUserData",
-      "location": "TextEditor:415",
+      "location": "TextEditor:512",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GetUserData",
       "ret": "void*",
       "signature": "(size_t)const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetWhiteSpace": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetWhiteSpace",
+      "defaults": {},
+      "funcname": "GetWhiteSpace",
+      "location": "TextEditor:357",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetWhiteSpace",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
+      "stdret": "std::",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_GetWord": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_GetWord",
+      "defaults": {},
+      "funcname": "GetWord",
+      "location": "TextEditor:351",
+      "namespace": "TextEditor",
+      "nonUDT": "string",
+      "ov_cimguiname": "TextEditor_GetWord",
+      "ret": "const char*",
+      "signature": "(DocPos)const",
+      "stdret": "std::",
       "stname": "TextEditor"
     }
   ],
@@ -4411,7 +5284,7 @@
       "cimguiname": "TextEditor_GetWordAtMousePos",
       "defaults": {},
       "funcname": "GetWordAtMousePos",
-      "location": "TextEditor:258",
+      "location": "TextEditor:336",
       "namespace": "TextEditor",
       "nonUDT": "string",
       "ov_cimguiname": "TextEditor_GetWordAtMousePos",
@@ -4435,7 +5308,7 @@
       "cimguiname": "TextEditor_GrowSelections",
       "defaults": {},
       "funcname": "GrowSelections",
-      "location": "TextEditor:234",
+      "location": "TextEditor:312",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_GrowSelections",
       "ret": "void",
@@ -4457,7 +5330,7 @@
       "cimguiname": "TextEditor_HasChangeCallback",
       "defaults": {},
       "funcname": "HasChangeCallback",
-      "location": "TextEditor:372",
+      "location": "TextEditor:483",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasChangeCallback",
       "ret": "bool",
@@ -4479,7 +5352,7 @@
       "cimguiname": "TextEditor_HasCustomCaretRenderer",
       "defaults": {},
       "funcname": "HasCustomCaretRenderer",
-      "location": "TextEditor:462",
+      "location": "TextEditor:559",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasCustomCaretRenderer",
       "ret": "bool",
@@ -4501,7 +5374,7 @@
       "cimguiname": "TextEditor_HasCustomLineNumberRenderer",
       "defaults": {},
       "funcname": "HasCustomLineNumberRenderer",
-      "location": "TextEditor:493",
+      "location": "TextEditor:590",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasCustomLineNumberRenderer",
       "ret": "bool",
@@ -4523,7 +5396,7 @@
       "cimguiname": "TextEditor_HasDeletor",
       "defaults": {},
       "funcname": "HasDeletor",
-      "location": "TextEditor:405",
+      "location": "TextEditor:502",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasDeletor",
       "ret": "bool",
@@ -4545,7 +5418,7 @@
       "cimguiname": "TextEditor_HasFindString",
       "defaults": {},
       "funcname": "HasFindString",
-      "location": "TextEditor:329",
+      "location": "TextEditor:437",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasFindString",
       "ret": "bool",
@@ -4567,7 +5440,7 @@
       "cimguiname": "TextEditor_HasInsertor",
       "defaults": {},
       "funcname": "HasInsertor",
-      "location": "TextEditor:401",
+      "location": "TextEditor:498",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasInsertor",
       "ret": "bool",
@@ -4589,7 +5462,7 @@
       "cimguiname": "TextEditor_HasLanguage",
       "defaults": {},
       "funcname": "HasLanguage",
-      "location": "TextEditor:747",
+      "location": "TextEditor:972",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasLanguage",
       "ret": "bool",
@@ -4611,7 +5484,7 @@
       "cimguiname": "TextEditor_HasLineDecorator",
       "defaults": {},
       "funcname": "HasLineDecorator",
-      "location": "TextEditor:434",
+      "location": "TextEditor:531",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasLineDecorator",
       "ret": "bool",
@@ -4633,7 +5506,7 @@
       "cimguiname": "TextEditor_HasLineNumberContextMenuCallback",
       "defaults": {},
       "funcname": "HasLineNumberContextMenuCallback",
-      "location": "TextEditor:507",
+      "location": "TextEditor:604",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasLineNumberContextMenuCallback",
       "ret": "bool",
@@ -4655,7 +5528,7 @@
       "cimguiname": "TextEditor_HasMarkers",
       "defaults": {},
       "funcname": "HasMarkers",
-      "location": "TextEditor:345",
+      "location": "TextEditor:456",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasMarkers",
       "ret": "bool",
@@ -4677,7 +5550,7 @@
       "cimguiname": "TextEditor_HasSquiggles",
       "defaults": {},
       "funcname": "HasSquiggles",
-      "location": "TextEditor:361",
+      "location": "TextEditor:472",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasSquiggles",
       "ret": "bool",
@@ -4699,7 +5572,7 @@
       "cimguiname": "TextEditor_HasTextContextMenuCallback",
       "defaults": {},
       "funcname": "HasTextContextMenuCallback",
-      "location": "TextEditor:511",
+      "location": "TextEditor:608",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasTextContextMenuCallback",
       "ret": "bool",
@@ -4721,7 +5594,7 @@
       "cimguiname": "TextEditor_HasTextHoverCallback",
       "defaults": {},
       "funcname": "HasTextHoverCallback",
-      "location": "TextEditor:515",
+      "location": "TextEditor:612",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasTextHoverCallback",
       "ret": "bool",
@@ -4743,7 +5616,7 @@
       "cimguiname": "TextEditor_HasTransactionCallback",
       "defaults": {},
       "funcname": "HasTransactionCallback",
-      "location": "TextEditor:394",
+      "location": "TextEditor:491",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_HasTransactionCallback",
       "ret": "bool",
@@ -4765,11 +5638,42 @@
       "cimguiname": "TextEditor_IndentLines",
       "defaults": {},
       "funcname": "IndentLines",
-      "location": "TextEditor:530",
+      "location": "TextEditor:627",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IndentLines",
       "ret": "void",
       "signature": "()",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_InsertSectionText": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos,const char* text)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        },
+        {
+          "name": "text",
+          "type": "const char*"
+        }
+      ],
+      "argsoriginal": "(DocPos pos,const std::string_view& text)",
+      "call_args": "(pos,text)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos),text)",
+      "cimguiname": "TextEditor_InsertSectionText",
+      "defaults": {},
+      "funcname": "InsertSectionText",
+      "location": "TextEditor:223",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_InsertSectionText",
+      "ret": "void",
+      "signature": "(DocPos,const std::string_view)",
       "stname": "TextEditor"
     }
   ],
@@ -4787,7 +5691,7 @@
       "cimguiname": "TextEditor_IsAutoIndentEnabled",
       "defaults": {},
       "funcname": "IsAutoIndentEnabled",
-      "location": "TextEditor:110",
+      "location": "TextEditor:116",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsAutoIndentEnabled",
       "ret": "bool",
@@ -4809,11 +5713,38 @@
       "cimguiname": "TextEditor_IsCaretsVisible",
       "defaults": {},
       "funcname": "IsCaretsVisible",
-      "location": "TextEditor:108",
+      "location": "TextEditor:114",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsCaretsVisible",
       "ret": "bool",
       "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsComment": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsComment",
+      "defaults": {},
+      "funcname": "IsComment",
+      "location": "TextEditor:347",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsComment",
+      "ret": "bool",
+      "signature": "(DocPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -4831,11 +5762,38 @@
       "cimguiname": "TextEditor_IsCompletingPairedGlyphs",
       "defaults": {},
       "funcname": "IsCompletingPairedGlyphs",
-      "location": "TextEditor:137",
+      "location": "TextEditor:145",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsCompletingPairedGlyphs",
       "ret": "bool",
       "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsDeclaration": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsDeclaration",
+      "defaults": {},
+      "funcname": "IsDeclaration",
+      "location": "TextEditor:341",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsDeclaration",
+      "ret": "bool",
+      "signature": "(DocPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -4858,7 +5816,7 @@
       "cimguiname": "TextEditor_IsDocPosVisible",
       "defaults": {},
       "funcname": "IsDocPosVisible",
-      "location": "TextEditor:307",
+      "location": "TextEditor:417",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsDocPosVisible",
       "ret": "bool",
@@ -4880,7 +5838,7 @@
       "cimguiname": "TextEditor_IsEmpty",
       "defaults": {},
       "funcname": "IsEmpty",
-      "location": "TextEditor:205",
+      "location": "TextEditor:279",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsEmpty",
       "ret": "bool",
@@ -4888,25 +5846,30 @@
       "stname": "TextEditor"
     }
   ],
-  "TextEditor_IsFindReplaceEnabled": [
+  "TextEditor_IsIdentifier": [
     {
-      "args": "(TextEditor* self)",
+      "args": "(TextEditor* self,DocPos_c pos)",
       "argsT": [
         {
           "name": "self",
           "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
         }
       ],
-      "argsoriginal": "()",
-      "call_args": "()",
-      "cimguiname": "TextEditor_IsFindReplaceEnabled",
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsIdentifier",
       "defaults": {},
-      "funcname": "IsFindReplaceEnabled",
-      "location": "TextEditor:106",
+      "funcname": "IsIdentifier",
+      "location": "TextEditor:342",
       "namespace": "TextEditor",
-      "ov_cimguiname": "TextEditor_IsFindReplaceEnabled",
+      "ov_cimguiname": "TextEditor_IsIdentifier",
       "ret": "bool",
-      "signature": "()const",
+      "signature": "(DocPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -4924,11 +5887,38 @@
       "cimguiname": "TextEditor_IsInsertSpacesOnTabs",
       "defaults": {},
       "funcname": "IsInsertSpacesOnTabs",
-      "location": "TextEditor:98",
+      "location": "TextEditor:106",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsInsertSpacesOnTabs",
       "ret": "bool",
       "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsKeyword": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsKeyword",
+      "defaults": {},
+      "funcname": "IsKeyword",
+      "location": "TextEditor:340",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsKeyword",
+      "ret": "bool",
+      "signature": "(DocPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -4950,7 +5940,7 @@
       "cimguiname": "TextEditor_IsLineFoldable",
       "defaults": {},
       "funcname": "IsLineFoldable",
-      "location": "TextEditor:523",
+      "location": "TextEditor:620",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsLineFoldable",
       "ret": "bool",
@@ -4976,7 +5966,7 @@
       "cimguiname": "TextEditor_IsLineFolded",
       "defaults": {},
       "funcname": "IsLineFolded",
-      "location": "TextEditor:524",
+      "location": "TextEditor:621",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsLineFolded",
       "ret": "bool",
@@ -4998,7 +5988,7 @@
       "cimguiname": "TextEditor_IsLineFoldingEnabled",
       "defaults": {},
       "funcname": "IsLineFoldingEnabled",
-      "location": "TextEditor:139",
+      "location": "TextEditor:147",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsLineFoldingEnabled",
       "ret": "bool",
@@ -5024,7 +6014,7 @@
       "cimguiname": "TextEditor_IsLineHidden",
       "defaults": {},
       "funcname": "IsLineHidden",
-      "location": "TextEditor:526",
+      "location": "TextEditor:623",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsLineHidden",
       "ret": "bool",
@@ -5050,7 +6040,7 @@
       "cimguiname": "TextEditor_IsLineVisible",
       "defaults": {},
       "funcname": "IsLineVisible",
-      "location": "TextEditor:525",
+      "location": "TextEditor:622",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsLineVisible",
       "ret": "bool",
@@ -5072,7 +6062,7 @@
       "cimguiname": "TextEditor_IsMiddleMousePanMode",
       "defaults": {},
       "funcname": "IsMiddleMousePanMode",
-      "location": "TextEditor:129",
+      "location": "TextEditor:137",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsMiddleMousePanMode",
       "ret": "bool",
@@ -5099,7 +6089,7 @@
       "cimguiname": "TextEditor_IsMousePosOverGlyph",
       "defaults": {},
       "funcname": "IsMousePosOverGlyph",
-      "location": "TextEditor:255",
+      "location": "TextEditor:333",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsMousePosOverGlyph",
       "ret": "bool",
@@ -5126,11 +6116,38 @@
       "cimguiname": "TextEditor_IsMousePosOverTextArea",
       "defaults": {},
       "funcname": "IsMousePosOverTextArea",
-      "location": "TextEditor:256",
+      "location": "TextEditor:334",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsMousePosOverTextArea",
       "ret": "bool",
       "signature": "(const ImVec2)const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsNumber": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsNumber",
+      "defaults": {},
+      "funcname": "IsNumber",
+      "location": "TextEditor:343",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsNumber",
+      "ret": "bool",
+      "signature": "(DocPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -5148,11 +6165,38 @@
       "cimguiname": "TextEditor_IsOverwriteEnabled",
       "defaults": {},
       "funcname": "IsOverwriteEnabled",
-      "location": "TextEditor:141",
+      "location": "TextEditor:149",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsOverwriteEnabled",
       "ret": "bool",
       "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsPunctuation": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsPunctuation",
+      "defaults": {},
+      "funcname": "IsPunctuation",
+      "location": "TextEditor:346",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsPunctuation",
+      "ret": "bool",
+      "signature": "(DocPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -5170,9 +6214,31 @@
       "cimguiname": "TextEditor_IsReadOnlyEnabled",
       "defaults": {},
       "funcname": "IsReadOnlyEnabled",
-      "location": "TextEditor:104",
+      "location": "TextEditor:112",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsReadOnlyEnabled",
+      "ret": "bool",
+      "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsShortTabsEnabled": [
+    {
+      "args": "(TextEditor* self)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        }
+      ],
+      "argsoriginal": "()",
+      "call_args": "()",
+      "cimguiname": "TextEditor_IsShortTabsEnabled",
+      "defaults": {},
+      "funcname": "IsShortTabsEnabled",
+      "location": "TextEditor:124",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsShortTabsEnabled",
       "ret": "bool",
       "signature": "()const",
       "stname": "TextEditor"
@@ -5192,7 +6258,7 @@
       "cimguiname": "TextEditor_IsShowCurrentLineHighlightEnabled",
       "defaults": {},
       "funcname": "IsShowCurrentLineHighlightEnabled",
-      "location": "TextEditor:133",
+      "location": "TextEditor:141",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsShowCurrentLineHighlightEnabled",
       "ret": "bool",
@@ -5214,7 +6280,7 @@
       "cimguiname": "TextEditor_IsShowLineNumbersEnabled",
       "defaults": {},
       "funcname": "IsShowLineNumbersEnabled",
-      "location": "TextEditor:118",
+      "location": "TextEditor:126",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsShowLineNumbersEnabled",
       "ret": "bool",
@@ -5236,7 +6302,7 @@
       "cimguiname": "TextEditor_IsShowMiniMapEnabled",
       "defaults": {},
       "funcname": "IsShowMiniMapEnabled",
-      "location": "TextEditor:120",
+      "location": "TextEditor:128",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsShowMiniMapEnabled",
       "ret": "bool",
@@ -5258,7 +6324,7 @@
       "cimguiname": "TextEditor_IsShowPanScrollIndicatorEnabled",
       "defaults": {},
       "funcname": "IsShowPanScrollIndicatorEnabled",
-      "location": "TextEditor:126",
+      "location": "TextEditor:134",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsShowPanScrollIndicatorEnabled",
       "ret": "bool",
@@ -5280,7 +6346,7 @@
       "cimguiname": "TextEditor_IsShowScrollbarMiniMapEnabled",
       "defaults": {},
       "funcname": "IsShowScrollbarMiniMapEnabled",
-      "location": "TextEditor:124",
+      "location": "TextEditor:132",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsShowScrollbarMiniMapEnabled",
       "ret": "bool",
@@ -5302,7 +6368,7 @@
       "cimguiname": "TextEditor_IsShowSpacesEnabled",
       "defaults": {},
       "funcname": "IsShowSpacesEnabled",
-      "location": "TextEditor:114",
+      "location": "TextEditor:120",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsShowSpacesEnabled",
       "ret": "bool",
@@ -5324,7 +6390,7 @@
       "cimguiname": "TextEditor_IsShowTabsEnabled",
       "defaults": {},
       "funcname": "IsShowTabsEnabled",
-      "location": "TextEditor:116",
+      "location": "TextEditor:122",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsShowTabsEnabled",
       "ret": "bool",
@@ -5346,7 +6412,7 @@
       "cimguiname": "TextEditor_IsShowWhitespacesEnabled",
       "defaults": {},
       "funcname": "IsShowWhitespacesEnabled",
-      "location": "TextEditor:112",
+      "location": "TextEditor:118",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsShowWhitespacesEnabled",
       "ret": "bool",
@@ -5368,7 +6434,7 @@
       "cimguiname": "TextEditor_IsShowingMatchingBrackets",
       "defaults": {},
       "funcname": "IsShowingMatchingBrackets",
-      "location": "TextEditor:135",
+      "location": "TextEditor:143",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsShowingMatchingBrackets",
       "ret": "bool",
@@ -5390,11 +6456,90 @@
       "cimguiname": "TextEditor_IsSmoothScrollingEnabled",
       "defaults": {},
       "funcname": "IsSmoothScrollingEnabled",
-      "location": "TextEditor:131",
+      "location": "TextEditor:139",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsSmoothScrollingEnabled",
       "ret": "bool",
       "signature": "()const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsString": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsString",
+      "defaults": {},
+      "funcname": "IsString",
+      "location": "TextEditor:344",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsString",
+      "ret": "bool",
+      "signature": "(DocPos)const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsValidPos": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsValidPos",
+      "defaults": {},
+      "funcname": "IsValidPos",
+      "location": "TextEditor:405",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsValidPos_DocPos",
+      "ret": "bool",
+      "signature": "(DocPos)const",
+      "stname": "TextEditor"
+    },
+    {
+      "args": "(TextEditor* self,VisPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "VisPos"
+        }
+      ],
+      "argsoriginal": "(VisPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_VisPos(pos))",
+      "cimguiname": "TextEditor_IsValidPos",
+      "defaults": {},
+      "funcname": "IsValidPos",
+      "location": "TextEditor:406",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsValidPos_VisPos",
+      "ret": "bool",
+      "signature": "(VisPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -5417,11 +6562,65 @@
       "cimguiname": "TextEditor_IsVisPosOverGlyph",
       "defaults": {},
       "funcname": "IsVisPosOverGlyph",
-      "location": "TextEditor:310",
+      "location": "TextEditor:420",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsVisPosOverGlyph",
       "ret": "bool",
       "signature": "(VisPos)const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsWhiteSpace": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsWhiteSpace",
+      "defaults": {},
+      "funcname": "IsWhiteSpace",
+      "location": "TextEditor:345",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsWhiteSpace",
+      "ret": "bool",
+      "signature": "(DocPos)const",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_IsWord": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_IsWord",
+      "defaults": {},
+      "funcname": "IsWord",
+      "location": "TextEditor:339",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_IsWord",
+      "ret": "bool",
+      "signature": "(DocPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -5439,7 +6638,7 @@
       "cimguiname": "TextEditor_IsWordWrapEnabled",
       "defaults": {},
       "funcname": "IsWordWrapEnabled",
-      "location": "TextEditor:102",
+      "location": "TextEditor:110",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IsWordWrapEnabled",
       "ret": "bool",
@@ -5467,7 +6666,7 @@
       "cimguiname": "TextEditor_IterateIdentifiers",
       "defaults": {},
       "funcname": "IterateIdentifiers",
-      "location": "TextEditor:766",
+      "location": "TextEditor:991",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IterateIdentifiers",
       "ret": "void",
@@ -5495,7 +6694,7 @@
       "cimguiname": "TextEditor_IterateUserData",
       "defaults": {},
       "funcname": "IterateUserData",
-      "location": "TextEditor:416",
+      "location": "TextEditor:513",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_IterateUserData",
       "ret": "void",
@@ -5519,7 +6718,7 @@
       "defaults": {},
       "funcname": "LookupLanguage",
       "is_static_function": true,
-      "location": "TextEditor:757",
+      "location": "TextEditor:982",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_LookupLanguage",
       "ret": "const Language*",
@@ -5543,7 +6742,7 @@
       "defaults": {},
       "funcname": "LookupLanguageByExtension",
       "is_static_function": true,
-      "location": "TextEditor:760",
+      "location": "TextEditor:985",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_LookupLanguageByExtension",
       "ret": "const Language*",
@@ -5565,7 +6764,7 @@
       "cimguiname": "TextEditor_MainCursorHasSelection",
       "defaults": {},
       "funcname": "MainCursorHasSelection",
-      "location": "TextEditor:241",
+      "location": "TextEditor:319",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_MainCursorHasSelection",
       "ret": "bool",
@@ -5587,7 +6786,7 @@
       "cimguiname": "TextEditor_MoveDownLines",
       "defaults": {},
       "funcname": "MoveDownLines",
-      "location": "TextEditor:533",
+      "location": "TextEditor:630",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_MoveDownLines",
       "ret": "void",
@@ -5609,11 +6808,67 @@
       "cimguiname": "TextEditor_MoveUpLines",
       "defaults": {},
       "funcname": "MoveUpLines",
-      "location": "TextEditor:532",
+      "location": "TextEditor:629",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_MoveUpLines",
       "ret": "void",
       "signature": "()",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_NormalizePos": [
+    {
+      "args": "(TextEditor* self,DocPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "DocPos"
+        }
+      ],
+      "argsoriginal": "(DocPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_DocPos(pos))",
+      "cimguiname": "TextEditor_NormalizePos",
+      "conv": "DocPos",
+      "defaults": {},
+      "funcname": "NormalizePos",
+      "location": "TextEditor:401",
+      "namespace": "TextEditor",
+      "nonUDT": 1,
+      "ov_cimguiname": "TextEditor_NormalizePos_DocPos",
+      "ret": "DocPos_c",
+      "signature": "(DocPos)const",
+      "stname": "TextEditor"
+    },
+    {
+      "args": "(TextEditor* self,VisPos_c pos)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "pos",
+          "type": "VisPos"
+        }
+      ],
+      "argsoriginal": "(VisPos pos)",
+      "call_args": "(pos)",
+      "call_args_conv": "(ConvertToCPP_VisPos(pos))",
+      "cimguiname": "TextEditor_NormalizePos",
+      "conv": "VisPos",
+      "defaults": {},
+      "funcname": "NormalizePos",
+      "location": "TextEditor:402",
+      "namespace": "TextEditor",
+      "nonUDT": 1,
+      "ov_cimguiname": "TextEditor_NormalizePos_VisPos",
+      "ret": "VisPos_c",
+      "signature": "(VisPos)const",
       "stname": "TextEditor"
     }
   ],
@@ -5631,7 +6886,7 @@
       "cimguiname": "TextEditor_OpenFindReplaceWindow",
       "defaults": {},
       "funcname": "OpenFindReplaceWindow",
-      "location": "TextEditor:327",
+      "location": "TextEditor:435",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_OpenFindReplaceWindow",
       "ret": "void",
@@ -5653,7 +6908,7 @@
       "cimguiname": "TextEditor_Paste",
       "defaults": {},
       "funcname": "Paste",
-      "location": "TextEditor:221",
+      "location": "TextEditor:295",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_Paste",
       "ret": "void",
@@ -5675,7 +6930,7 @@
       "cimguiname": "TextEditor_Redo",
       "defaults": {},
       "funcname": "Redo",
-      "location": "TextEditor:223",
+      "location": "TextEditor:297",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_Redo",
       "ret": "void",
@@ -5708,7 +6963,7 @@
       "defaults": {},
       "funcname": "RegisterLanguage",
       "is_static_function": true,
-      "location": "TextEditor:754",
+      "location": "TextEditor:979",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_RegisterLanguage",
       "ret": "void",
@@ -5742,21 +6997,47 @@
           "type": "ImGuiWindowFlags"
         }
       ],
-      "argsoriginal": "(const char* title,const ImVec2& size=ImVec2(),ImGuiChildFlags childFlags=0,ImGuiWindowFlags windowFlags=ImGuiWindowFlags_NoMove | ImGuiWindowFlags_HorizontalScrollbar)",
+      "argsoriginal": "(const char* title,const ImVec2& size=ImVec2(),ImGuiChildFlags childFlags=ImGuiChildFlags_None,ImGuiWindowFlags windowFlags=ImGuiWindowFlags_NoMove | ImGuiWindowFlags_HorizontalScrollbar)",
       "call_args": "(title,size,childFlags,windowFlags)",
       "call_args_conv": "(title,ConvertToCPP_ImVec2(size),childFlags,windowFlags)",
       "cimguiname": "TextEditor_Render",
       "defaults": {
-        "childFlags": "0",
+        "childFlags": "ImGuiChildFlags_None",
         "size": "ImVec2()",
         "windowFlags": "ImGuiWindowFlags_NoMove | ImGuiWindowFlags_HorizontalScrollbar"
       },
       "funcname": "Render",
-      "location": "TextEditor:213",
+      "location": "TextEditor:287",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_Render",
       "ret": "bool",
       "signature": "(const char*,const ImVec2,ImGuiChildFlags,ImGuiWindowFlags)",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_ReplaceAllText": [
+    {
+      "args": "(TextEditor* self,const char* text)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "text",
+          "type": "const char*"
+        }
+      ],
+      "argsoriginal": "(const std::string_view& text)",
+      "call_args": "(text)",
+      "cimguiname": "TextEditor_ReplaceAllText",
+      "defaults": {},
+      "funcname": "ReplaceAllText",
+      "location": "TextEditor:220",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_ReplaceAllText",
+      "ret": "void",
+      "signature": "(const std::string_view)",
       "stname": "TextEditor"
     }
   ],
@@ -5787,7 +7068,7 @@
       "cimguiname": "TextEditor_ReplaceSectionText",
       "defaults": {},
       "funcname": "ReplaceSectionText",
-      "location": "TextEditor:198",
+      "location": "TextEditor:221",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ReplaceSectionText_DocPos",
       "ret": "void",
@@ -5816,7 +7097,7 @@
       "cimguiname": "TextEditor_ReplaceSectionText",
       "defaults": {},
       "funcname": "ReplaceSectionText",
-      "location": "TextEditor:199",
+      "location": "TextEditor:222",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ReplaceSectionText_DocSelection",
       "ret": "void",
@@ -5842,7 +7123,7 @@
       "cimguiname": "TextEditor_ReplaceTextInAllCursors",
       "defaults": {},
       "funcname": "ReplaceTextInAllCursors",
-      "location": "TextEditor:323",
+      "location": "TextEditor:431",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ReplaceTextInAllCursors",
       "ret": "void",
@@ -5868,11 +7149,33 @@
       "cimguiname": "TextEditor_ReplaceTextInCurrentCursor",
       "defaults": {},
       "funcname": "ReplaceTextInCurrentCursor",
-      "location": "TextEditor:322",
+      "location": "TextEditor:430",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ReplaceTextInCurrentCursor",
       "ret": "void",
       "signature": "(const std::string_view)",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_ResetKeyMappings": [
+    {
+      "args": "(TextEditor* self)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        }
+      ],
+      "argsoriginal": "()",
+      "call_args": "()",
+      "cimguiname": "TextEditor_ResetKeyMappings",
+      "defaults": {},
+      "funcname": "ResetKeyMappings",
+      "location": "TextEditor:737",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_ResetKeyMappings",
+      "ret": "void",
+      "signature": "()",
       "stname": "TextEditor"
     }
   ],
@@ -5900,7 +7203,7 @@
         "alignment": "Scroll::alignMiddle"
       },
       "funcname": "ScrollToLine",
-      "location": "TextEditor:267",
+      "location": "TextEditor:369",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ScrollToLine",
       "ret": "void",
@@ -5922,7 +7225,7 @@
       "cimguiname": "TextEditor_SelectAll",
       "defaults": {},
       "funcname": "SelectAll",
-      "location": "TextEditor:229",
+      "location": "TextEditor:307",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectAll",
       "ret": "void",
@@ -5950,7 +7253,7 @@
         "wholeWord": "false"
       },
       "funcname": "SelectAllOccurrences",
-      "location": "TextEditor:237",
+      "location": "TextEditor:315",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectAllOccurrences",
       "ret": "void",
@@ -5987,7 +7290,7 @@
         "wholeWord": "false"
       },
       "funcname": "SelectAllOccurrencesOf",
-      "location": "TextEditor:321",
+      "location": "TextEditor:429",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectAllOccurrencesOf",
       "ret": "void",
@@ -6024,7 +7327,7 @@
         "wholeWord": "false"
       },
       "funcname": "SelectFirstOccurrenceOf",
-      "location": "TextEditor:319",
+      "location": "TextEditor:427",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectFirstOccurrenceOf",
       "ret": "void",
@@ -6050,7 +7353,7 @@
       "cimguiname": "TextEditor_SelectLine",
       "defaults": {},
       "funcname": "SelectLine",
-      "location": "TextEditor:230",
+      "location": "TextEditor:308",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectLine",
       "ret": "void",
@@ -6080,7 +7383,7 @@
       "cimguiname": "TextEditor_SelectLines",
       "defaults": {},
       "funcname": "SelectLines",
-      "location": "TextEditor:231",
+      "location": "TextEditor:309",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectLines",
       "ret": "void",
@@ -6117,7 +7420,7 @@
         "wholeWord": "false"
       },
       "funcname": "SelectNextOccurrenceOf",
-      "location": "TextEditor:320",
+      "location": "TextEditor:428",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectNextOccurrenceOf",
       "ret": "void",
@@ -6148,7 +7451,7 @@
       "cimguiname": "TextEditor_SelectRegion",
       "defaults": {},
       "funcname": "SelectRegion",
-      "location": "TextEditor:232",
+      "location": "TextEditor:310",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectRegion",
       "ret": "void",
@@ -6176,7 +7479,7 @@
         "includeBrackets": "true"
       },
       "funcname": "SelectToBrackets",
-      "location": "TextEditor:233",
+      "location": "TextEditor:311",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectToBrackets",
       "ret": "void",
@@ -6198,7 +7501,7 @@
       "cimguiname": "TextEditor_SelectionToLowerCase",
       "defaults": {},
       "funcname": "SelectionToLowerCase",
-      "location": "TextEditor:536",
+      "location": "TextEditor:633",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectionToLowerCase",
       "ret": "void",
@@ -6220,7 +7523,7 @@
       "cimguiname": "TextEditor_SelectionToUpperCase",
       "defaults": {},
       "funcname": "SelectionToUpperCase",
-      "location": "TextEditor:537",
+      "location": "TextEditor:634",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SelectionToUpperCase",
       "ret": "void",
@@ -6246,7 +7549,7 @@
       "cimguiname": "TextEditor_SetAutoCompleteConfig",
       "defaults": {},
       "funcname": "SetAutoCompleteConfig",
-      "location": "TextEditor:862",
+      "location": "TextEditor:1079",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetAutoCompleteConfig",
       "ret": "void",
@@ -6278,7 +7581,7 @@
       "cimguiname": "TextEditor_SetAutoCompleteSuggestions",
       "defaults": {},
       "funcname": "SetAutoCompleteSuggestions",
-      "location": "TextEditor:866",
+      "location": "TextEditor:1083",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetAutoCompleteSuggestions",
       "ret": "void",
@@ -6338,7 +7641,7 @@
       "cimguiname": "TextEditor_SetAutoIndentEnabled",
       "defaults": {},
       "funcname": "SetAutoIndentEnabled",
-      "location": "TextEditor:109",
+      "location": "TextEditor:115",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetAutoIndentEnabled",
       "ret": "void",
@@ -6364,7 +7667,7 @@
       "cimguiname": "TextEditor_SetCaretsVisible",
       "defaults": {},
       "funcname": "SetCaretsVisible",
-      "location": "TextEditor:107",
+      "location": "TextEditor:113",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetCaretsVisible",
       "ret": "void",
@@ -6398,7 +7701,7 @@
         "delay": "0"
       },
       "funcname": "SetChangeCallback",
-      "location": "TextEditor:366",
+      "location": "TextEditor:477",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetChangeCallback",
       "ret": "void",
@@ -6424,7 +7727,7 @@
       "cimguiname": "TextEditor_SetCompletePairedGlyphs",
       "defaults": {},
       "funcname": "SetCompletePairedGlyphs",
-      "location": "TextEditor:136",
+      "location": "TextEditor:144",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetCompletePairedGlyphs",
       "ret": "void",
@@ -6451,7 +7754,7 @@
       "cimguiname": "TextEditor_SetCursor",
       "defaults": {},
       "funcname": "SetCursor",
-      "location": "TextEditor:275",
+      "location": "TextEditor:377",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetCursor",
       "ret": "void",
@@ -6479,11 +7782,39 @@
       "cimguiname": "TextEditor_SetCustomCaretRenderer",
       "defaults": {},
       "funcname": "SetCustomCaretRenderer",
-      "location": "TextEditor:460",
+      "location": "TextEditor:557",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetCustomCaretRenderer",
       "ret": "void",
       "signature": "(std::function_void_const_CustomCaretamp_data_)",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_SetCustomFunctionCallback": [
+    {
+      "args": "(TextEditor* self,void(*cb)(ImGuiKeyChord))",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "callback",
+          "template_orig": "std::function<void(ImGuiKeyChord)> callback",
+          "type": "void(*cb)(ImGuiKeyChord)"
+        }
+      ],
+      "argsoriginal": "(std::function<void(ImGuiKeyChord)> callback)",
+      "call_args": "(callback)",
+      "call_args_conv": "([cb](ImGuiKeyChord noname1){cb(noname1);})",
+      "cimguiname": "TextEditor_SetCustomFunctionCallback",
+      "defaults": {},
+      "funcname": "SetCustomFunctionCallback",
+      "location": "TextEditor:739",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_SetCustomFunctionCallback",
+      "ret": "void",
+      "signature": "(std::function_void_ImGuiKeyChord_)",
       "stname": "TextEditor"
     }
   ],
@@ -6507,7 +7838,7 @@
       "cimguiname": "TextEditor_SetCustomLineNumberRenderer",
       "defaults": {},
       "funcname": "SetCustomLineNumberRenderer",
-      "location": "TextEditor:491",
+      "location": "TextEditor:588",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetCustomLineNumberRenderer",
       "ret": "void",
@@ -6533,7 +7864,7 @@
       "cimguiname": "TextEditor_SetDecorationLeftMargin",
       "defaults": {},
       "funcname": "SetDecorationLeftMargin",
-      "location": "TextEditor:144",
+      "location": "TextEditor:152",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetDecorationLeftMargin",
       "ret": "void",
@@ -6557,7 +7888,7 @@
       "defaults": {},
       "funcname": "SetDefaultPalette",
       "is_static_function": true,
-      "location": "TextEditor:589",
+      "location": "TextEditor:785",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetDefaultPalette",
       "ret": "void",
@@ -6585,7 +7916,7 @@
       "cimguiname": "TextEditor_SetDeletor",
       "defaults": {},
       "funcname": "SetDeletor",
-      "location": "TextEditor:403",
+      "location": "TextEditor:500",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetDeletor",
       "ret": "void",
@@ -6611,7 +7942,7 @@
       "cimguiname": "TextEditor_SetFindAllButtonLabel",
       "defaults": {},
       "funcname": "SetFindAllButtonLabel",
-      "location": "TextEditor:335",
+      "location": "TextEditor:443",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetFindAllButtonLabel",
       "ret": "void",
@@ -6637,7 +7968,7 @@
       "cimguiname": "TextEditor_SetFindButtonLabel",
       "defaults": {},
       "funcname": "SetFindButtonLabel",
-      "location": "TextEditor:334",
+      "location": "TextEditor:442",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetFindButtonLabel",
       "ret": "void",
@@ -6645,29 +7976,81 @@
       "stname": "TextEditor"
     }
   ],
-  "TextEditor_SetFindReplaceEnabled": [
+  "TextEditor_SetFindCapsButtonLabel": [
     {
-      "args": "(TextEditor* self,bool value)",
+      "args": "(TextEditor* self,const char* label)",
       "argsT": [
         {
           "name": "self",
           "type": "TextEditor*"
         },
         {
-          "name": "value",
-          "type": "bool"
+          "name": "label",
+          "type": "const char*"
         }
       ],
-      "argsoriginal": "(bool value)",
-      "call_args": "(value)",
-      "cimguiname": "TextEditor_SetFindReplaceEnabled",
+      "argsoriginal": "(const std::string_view& label)",
+      "call_args": "(label)",
+      "cimguiname": "TextEditor_SetFindCapsButtonLabel",
       "defaults": {},
-      "funcname": "SetFindReplaceEnabled",
-      "location": "TextEditor:105",
+      "funcname": "SetFindCapsButtonLabel",
+      "location": "TextEditor:444",
       "namespace": "TextEditor",
-      "ov_cimguiname": "TextEditor_SetFindReplaceEnabled",
+      "ov_cimguiname": "TextEditor_SetFindCapsButtonLabel",
       "ret": "void",
-      "signature": "(bool)",
+      "signature": "(const std::string_view)",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_SetFindCloseButtonLabel": [
+    {
+      "args": "(TextEditor* self,const char* label)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "label",
+          "type": "const char*"
+        }
+      ],
+      "argsoriginal": "(const std::string_view& label)",
+      "call_args": "(label)",
+      "cimguiname": "TextEditor_SetFindCloseButtonLabel",
+      "defaults": {},
+      "funcname": "SetFindCloseButtonLabel",
+      "location": "TextEditor:446",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_SetFindCloseButtonLabel",
+      "ret": "void",
+      "signature": "(const std::string_view)",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_SetFindWholeWordButtonLabel": [
+    {
+      "args": "(TextEditor* self,const char* label)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "label",
+          "type": "const char*"
+        }
+      ],
+      "argsoriginal": "(const std::string_view& label)",
+      "call_args": "(label)",
+      "cimguiname": "TextEditor_SetFindWholeWordButtonLabel",
+      "defaults": {},
+      "funcname": "SetFindWholeWordButtonLabel",
+      "location": "TextEditor:445",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_SetFindWholeWordButtonLabel",
+      "ret": "void",
+      "signature": "(const std::string_view)",
       "stname": "TextEditor"
     }
   ],
@@ -6685,7 +8068,7 @@
       "cimguiname": "TextEditor_SetFocus",
       "defaults": {},
       "funcname": "SetFocus",
-      "location": "TextEditor:216",
+      "location": "TextEditor:290",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetFocus",
       "ret": "void",
@@ -6708,7 +8091,7 @@
       "defaults": {},
       "funcname": "SetImGuiContext",
       "is_static_function": true,
-      "location": "TextEditor:1017",
+      "location": "TextEditor:1234",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetImGuiContext",
       "ret": "void",
@@ -6734,7 +8117,7 @@
       "cimguiname": "TextEditor_SetInsertSpacesOnTabs",
       "defaults": {},
       "funcname": "SetInsertSpacesOnTabs",
-      "location": "TextEditor:97",
+      "location": "TextEditor:105",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetInsertSpacesOnTabs",
       "ret": "void",
@@ -6762,11 +8145,38 @@
       "cimguiname": "TextEditor_SetInsertor",
       "defaults": {},
       "funcname": "SetInsertor",
-      "location": "TextEditor:399",
+      "location": "TextEditor:496",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetInsertor",
       "ret": "void",
       "signature": "(std::function_voidPtr_size_t_line_)",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_SetKeyMappings": [
+    {
+      "args": "(TextEditor* self,const KeyMappings* mapping)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "mapping",
+          "reftoptr": true,
+          "type": "const KeyMappings*"
+        }
+      ],
+      "argsoriginal": "(const KeyMappings& mapping)",
+      "call_args": "(*mapping)",
+      "cimguiname": "TextEditor_SetKeyMappings",
+      "defaults": {},
+      "funcname": "SetKeyMappings",
+      "location": "TextEditor:736",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_SetKeyMappings",
+      "ret": "void",
+      "signature": "(const KeyMappings*)",
       "stname": "TextEditor"
     }
   ],
@@ -6788,7 +8198,7 @@
       "cimguiname": "TextEditor_SetLanguage",
       "defaults": {},
       "funcname": "SetLanguage",
-      "location": "TextEditor:745",
+      "location": "TextEditor:970",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetLanguage",
       "ret": "void",
@@ -6796,7 +8206,7 @@
       "stname": "TextEditor"
     }
   ],
-  "TextEditor_SetLanguageChangeCallback": [
+  "TextEditor_SetLanguageChangedCallback": [
     {
       "args": "(TextEditor* self,void(*cb)())",
       "argsT": [
@@ -6813,12 +8223,12 @@
       "argsoriginal": "(std::function<void()> callback)",
       "call_args": "(callback)",
       "call_args_conv": "([cb](){cb();})",
-      "cimguiname": "TextEditor_SetLanguageChangeCallback",
+      "cimguiname": "TextEditor_SetLanguageChangedCallback",
       "defaults": {},
-      "funcname": "SetLanguageChangeCallback",
-      "location": "TextEditor:749",
+      "funcname": "SetLanguageChangedCallback",
+      "location": "TextEditor:974",
       "namespace": "TextEditor",
-      "ov_cimguiname": "TextEditor_SetLanguageChangeCallback",
+      "ov_cimguiname": "TextEditor_SetLanguageChangedCallback",
       "ret": "void",
       "signature": "(std::function_void__)",
       "stname": "TextEditor"
@@ -6842,7 +8252,7 @@
       "cimguiname": "TextEditor_SetLeftMargin",
       "defaults": {},
       "funcname": "SetLeftMargin",
-      "location": "TextEditor:142",
+      "location": "TextEditor:150",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetLeftMargin",
       "ret": "void",
@@ -6869,7 +8279,7 @@
       "cimguiname": "TextEditor_SetLineBreakConfig",
       "defaults": {},
       "funcname": "SetLineBreakConfig",
-      "location": "TextEditor:1010",
+      "location": "TextEditor:1227",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetLineBreakConfig",
       "ret": "void",
@@ -6901,7 +8311,7 @@
       "cimguiname": "TextEditor_SetLineDecorator",
       "defaults": {},
       "funcname": "SetLineDecorator",
-      "location": "TextEditor:428",
+      "location": "TextEditor:525",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetLineDecorator",
       "ret": "void",
@@ -6927,7 +8337,7 @@
       "cimguiname": "TextEditor_SetLineFoldingEnabled",
       "defaults": {},
       "funcname": "SetLineFoldingEnabled",
-      "location": "TextEditor:138",
+      "location": "TextEditor:146",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetLineFoldingEnabled",
       "ret": "void",
@@ -6955,7 +8365,7 @@
       "cimguiname": "TextEditor_SetLineNumberContextMenuCallback",
       "defaults": {},
       "funcname": "SetLineNumberContextMenuCallback",
-      "location": "TextEditor:505",
+      "location": "TextEditor:602",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetLineNumberContextMenuCallback",
       "ret": "void",
@@ -6981,7 +8391,7 @@
       "cimguiname": "TextEditor_SetLineSpacing",
       "defaults": {},
       "funcname": "SetLineSpacing",
-      "location": "TextEditor:99",
+      "location": "TextEditor:107",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetLineSpacing",
       "ret": "void",
@@ -7003,7 +8413,7 @@
       "cimguiname": "TextEditor_SetMiddleMousePanMode",
       "defaults": {},
       "funcname": "SetMiddleMousePanMode",
-      "location": "TextEditor:127",
+      "location": "TextEditor:135",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetMiddleMousePanMode",
       "ret": "void",
@@ -7025,7 +8435,7 @@
       "cimguiname": "TextEditor_SetMiddleMouseScrollMode",
       "defaults": {},
       "funcname": "SetMiddleMouseScrollMode",
-      "location": "TextEditor:128",
+      "location": "TextEditor:136",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetMiddleMouseScrollMode",
       "ret": "void",
@@ -7051,7 +8461,7 @@
       "cimguiname": "TextEditor_SetMiniMapColumns",
       "defaults": {},
       "funcname": "SetMiniMapColumns",
-      "location": "TextEditor:121",
+      "location": "TextEditor:129",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetMiniMapColumns",
       "ret": "void",
@@ -7077,7 +8487,7 @@
       "cimguiname": "TextEditor_SetOverwriteEnabled",
       "defaults": {},
       "funcname": "SetOverwriteEnabled",
-      "location": "TextEditor:140",
+      "location": "TextEditor:148",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetOverwriteEnabled",
       "ret": "void",
@@ -7104,7 +8514,7 @@
       "cimguiname": "TextEditor_SetPalette",
       "defaults": {},
       "funcname": "SetPalette",
-      "location": "TextEditor:587",
+      "location": "TextEditor:783",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetPalette",
       "ret": "void",
@@ -7130,7 +8540,7 @@
       "cimguiname": "TextEditor_SetReadOnlyEnabled",
       "defaults": {},
       "funcname": "SetReadOnlyEnabled",
-      "location": "TextEditor:103",
+      "location": "TextEditor:111",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetReadOnlyEnabled",
       "ret": "void",
@@ -7156,7 +8566,7 @@
       "cimguiname": "TextEditor_SetReplaceAllButtonLabel",
       "defaults": {},
       "funcname": "SetReplaceAllButtonLabel",
-      "location": "TextEditor:337",
+      "location": "TextEditor:448",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetReplaceAllButtonLabel",
       "ret": "void",
@@ -7182,11 +8592,37 @@
       "cimguiname": "TextEditor_SetReplaceButtonLabel",
       "defaults": {},
       "funcname": "SetReplaceButtonLabel",
-      "location": "TextEditor:336",
+      "location": "TextEditor:447",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetReplaceButtonLabel",
       "ret": "void",
       "signature": "(const std::string_view)",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_SetShortTabsEnabled": [
+    {
+      "args": "(TextEditor* self,bool value)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        },
+        {
+          "name": "value",
+          "type": "bool"
+        }
+      ],
+      "argsoriginal": "(bool value)",
+      "call_args": "(value)",
+      "cimguiname": "TextEditor_SetShortTabsEnabled",
+      "defaults": {},
+      "funcname": "SetShortTabsEnabled",
+      "location": "TextEditor:123",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_SetShortTabsEnabled",
+      "ret": "void",
+      "signature": "(bool)",
       "stname": "TextEditor"
     }
   ],
@@ -7208,7 +8644,7 @@
       "cimguiname": "TextEditor_SetShowCurrentLineHighlightEnabled",
       "defaults": {},
       "funcname": "SetShowCurrentLineHighlightEnabled",
-      "location": "TextEditor:132",
+      "location": "TextEditor:140",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetShowCurrentLineHighlightEnabled",
       "ret": "void",
@@ -7234,7 +8670,7 @@
       "cimguiname": "TextEditor_SetShowLineNumbersEnabled",
       "defaults": {},
       "funcname": "SetShowLineNumbersEnabled",
-      "location": "TextEditor:117",
+      "location": "TextEditor:125",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetShowLineNumbersEnabled",
       "ret": "void",
@@ -7260,7 +8696,7 @@
       "cimguiname": "TextEditor_SetShowMatchingBrackets",
       "defaults": {},
       "funcname": "SetShowMatchingBrackets",
-      "location": "TextEditor:134",
+      "location": "TextEditor:142",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetShowMatchingBrackets",
       "ret": "void",
@@ -7286,7 +8722,7 @@
       "cimguiname": "TextEditor_SetShowMiniMapEnabled",
       "defaults": {},
       "funcname": "SetShowMiniMapEnabled",
-      "location": "TextEditor:119",
+      "location": "TextEditor:127",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetShowMiniMapEnabled",
       "ret": "void",
@@ -7312,7 +8748,7 @@
       "cimguiname": "TextEditor_SetShowPanScrollIndicatorEnabled",
       "defaults": {},
       "funcname": "SetShowPanScrollIndicatorEnabled",
-      "location": "TextEditor:125",
+      "location": "TextEditor:133",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetShowPanScrollIndicatorEnabled",
       "ret": "void",
@@ -7338,7 +8774,7 @@
       "cimguiname": "TextEditor_SetShowScrollbarMiniMapEnabled",
       "defaults": {},
       "funcname": "SetShowScrollbarMiniMapEnabled",
-      "location": "TextEditor:123",
+      "location": "TextEditor:131",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetShowScrollbarMiniMapEnabled",
       "ret": "void",
@@ -7364,7 +8800,7 @@
       "cimguiname": "TextEditor_SetShowSpacesEnabled",
       "defaults": {},
       "funcname": "SetShowSpacesEnabled",
-      "location": "TextEditor:113",
+      "location": "TextEditor:119",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetShowSpacesEnabled",
       "ret": "void",
@@ -7390,7 +8826,7 @@
       "cimguiname": "TextEditor_SetShowTabsEnabled",
       "defaults": {},
       "funcname": "SetShowTabsEnabled",
-      "location": "TextEditor:115",
+      "location": "TextEditor:121",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetShowTabsEnabled",
       "ret": "void",
@@ -7416,7 +8852,7 @@
       "cimguiname": "TextEditor_SetShowWhitespacesEnabled",
       "defaults": {},
       "funcname": "SetShowWhitespacesEnabled",
-      "location": "TextEditor:111",
+      "location": "TextEditor:117",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetShowWhitespacesEnabled",
       "ret": "void",
@@ -7442,7 +8878,7 @@
       "cimguiname": "TextEditor_SetSmoothScrollingEnabled",
       "defaults": {},
       "funcname": "SetSmoothScrollingEnabled",
-      "location": "TextEditor:130",
+      "location": "TextEditor:138",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetSmoothScrollingEnabled",
       "ret": "void",
@@ -7468,7 +8904,7 @@
       "cimguiname": "TextEditor_SetTabSize",
       "defaults": {},
       "funcname": "SetTabSize",
-      "location": "TextEditor:95",
+      "location": "TextEditor:103",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetTabSize",
       "ret": "void",
@@ -7494,7 +8930,7 @@
       "cimguiname": "TextEditor_SetText",
       "defaults": {},
       "funcname": "SetText",
-      "location": "TextEditor:156",
+      "location": "TextEditor:174",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetText_std_string_view",
       "ret": "void",
@@ -7519,7 +8955,7 @@
       "cimguiname": "TextEditor_SetText",
       "defaults": {},
       "funcname": "SetText",
-      "location": "TextEditor:157",
+      "location": "TextEditor:175",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetText_std_vector_std_string_view",
       "ret": "void",
@@ -7544,7 +8980,7 @@
       "cimguiname": "TextEditor_SetText",
       "defaults": {},
       "funcname": "SetText",
-      "location": "TextEditor:165",
+      "location": "TextEditor:183",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetText_std_wstring_view",
       "ret": "void",
@@ -7570,7 +9006,7 @@
       "cimguiname": "TextEditor_SetText",
       "defaults": {},
       "funcname": "SetText",
-      "location": "TextEditor:166",
+      "location": "TextEditor:184",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetText_std_vector_std_wstring_view",
       "ret": "void",
@@ -7595,7 +9031,7 @@
       "cimguiname": "TextEditor_SetText",
       "defaults": {},
       "funcname": "SetText",
-      "location": "TextEditor:168",
+      "location": "TextEditor:186",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetText_std_u16string_view",
       "ret": "void",
@@ -7621,7 +9057,7 @@
       "cimguiname": "TextEditor_SetText",
       "defaults": {},
       "funcname": "SetText",
-      "location": "TextEditor:169",
+      "location": "TextEditor:187",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetText_std_vector_std_u16string_view",
       "ret": "void",
@@ -7650,7 +9086,7 @@
       "cimguiname": "TextEditor_SetTextContextMenuCallback",
       "defaults": {},
       "funcname": "SetTextContextMenuCallback",
-      "location": "TextEditor:509",
+      "location": "TextEditor:606",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetTextContextMenuCallback",
       "ret": "void",
@@ -7678,7 +9114,7 @@
       "cimguiname": "TextEditor_SetTextHoverCallback",
       "defaults": {},
       "funcname": "SetTextHoverCallback",
-      "location": "TextEditor:513",
+      "location": "TextEditor:610",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetTextHoverCallback",
       "ret": "void",
@@ -7704,7 +9140,7 @@
       "cimguiname": "TextEditor_SetTextLeftMargin",
       "defaults": {},
       "funcname": "SetTextLeftMargin",
-      "location": "TextEditor:146",
+      "location": "TextEditor:154",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetTextLeftMargin",
       "ret": "void",
@@ -7714,7 +9150,7 @@
   ],
   "TextEditor_SetTransactionCallback": [
     {
-      "args": "(TextEditor* self,std::function<void(const std::vector_void_const_std_vector_Change )> callback)",
+      "args": "(TextEditor* self,void(*cb)(const Changes*))",
       "argsT": [
         {
           "name": "self",
@@ -7722,21 +9158,21 @@
         },
         {
           "name": "callback",
-          "template_orig": "std::function<void(const std::vector<Change>&)> callback",
-          "type": "std::function<void(const std::vector_void_const_std_vector_Change )>"
+          "template_orig": "std::function<void(const Changes&)> callback",
+          "type": "void(*cb)(const Changes*)"
         }
       ],
-      "argsoriginal": "(std::function<void(const std::vector<Change>&)> callback)",
+      "argsoriginal": "(std::function<void(const Changes&)> callback)",
       "call_args": "(callback)",
+      "call_args_conv": "([cb](const Changes& noname1){cb(&noname1);})",
       "cimguiname": "TextEditor_SetTransactionCallback",
       "defaults": {},
       "funcname": "SetTransactionCallback",
-      "location": "TextEditor:392",
+      "location": "TextEditor:489",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetTransactionCallback",
       "ret": "void",
-      "signature": "(std::function<void(const std::vector_void_const_std_vector_Change )>)",
-      "skipped": true,
+      "signature": "(std::function_void_const_Changesamp_)",
       "stname": "TextEditor"
     }
   ],
@@ -7762,7 +9198,7 @@
       "cimguiname": "TextEditor_SetUserData",
       "defaults": {},
       "funcname": "SetUserData",
-      "location": "TextEditor:414",
+      "location": "TextEditor:511",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetUserData",
       "ret": "void",
@@ -7788,7 +9224,7 @@
       "cimguiname": "TextEditor_SetWordWrapEnabled",
       "defaults": {},
       "funcname": "SetWordWrapEnabled",
-      "location": "TextEditor:101",
+      "location": "TextEditor:109",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SetWordWrapEnabled",
       "ret": "void",
@@ -7810,7 +9246,7 @@
       "cimguiname": "TextEditor_ShrinkSelections",
       "defaults": {},
       "funcname": "ShrinkSelections",
-      "location": "TextEditor:235",
+      "location": "TextEditor:313",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ShrinkSelections",
       "ret": "void",
@@ -7832,9 +9268,31 @@
       "cimguiname": "TextEditor_SpacesToTabs",
       "defaults": {},
       "funcname": "SpacesToTabs",
-      "location": "TextEditor:543",
+      "location": "TextEditor:640",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_SpacesToTabs",
+      "ret": "void",
+      "signature": "()",
+      "stname": "TextEditor"
+    }
+  ],
+  "TextEditor_StartTransactionAggregation": [
+    {
+      "args": "(TextEditor* self)",
+      "argsT": [
+        {
+          "name": "self",
+          "type": "TextEditor*"
+        }
+      ],
+      "argsoriginal": "()",
+      "call_args": "()",
+      "cimguiname": "TextEditor_StartTransactionAggregation",
+      "defaults": {},
+      "funcname": "StartTransactionAggregation",
+      "location": "TextEditor:303",
+      "namespace": "TextEditor",
+      "ov_cimguiname": "TextEditor_StartTransactionAggregation",
       "ret": "void",
       "signature": "()",
       "stname": "TextEditor"
@@ -7854,7 +9312,7 @@
       "cimguiname": "TextEditor_StripTrailingWhitespaces",
       "defaults": {},
       "funcname": "StripTrailingWhitespaces",
-      "location": "TextEditor:540",
+      "location": "TextEditor:637",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_StripTrailingWhitespaces",
       "ret": "void",
@@ -7876,7 +9334,7 @@
       "cimguiname": "TextEditor_TabsToSpaces",
       "defaults": {},
       "funcname": "TabsToSpaces",
-      "location": "TextEditor:542",
+      "location": "TextEditor:639",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_TabsToSpaces",
       "ret": "void",
@@ -7894,7 +9352,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "TextEditor",
-      "location": "TextEditor:38",
+      "location": "TextEditor:43",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_TextEditor",
       "signature": "()",
@@ -7919,7 +9377,7 @@
       "cimguiname": "TextEditor_ToggleAtLine",
       "defaults": {},
       "funcname": "ToggleAtLine",
-      "location": "TextEditor:520",
+      "location": "TextEditor:617",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ToggleAtLine",
       "ret": "void",
@@ -7941,7 +9399,7 @@
       "cimguiname": "TextEditor_ToggleComments",
       "defaults": {},
       "funcname": "ToggleComments",
-      "location": "TextEditor:534",
+      "location": "TextEditor:631",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_ToggleComments",
       "ret": "void",
@@ -7963,7 +9421,7 @@
       "cimguiname": "TextEditor_Undo",
       "defaults": {},
       "funcname": "Undo",
-      "location": "TextEditor:222",
+      "location": "TextEditor:296",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_Undo",
       "ret": "void",
@@ -7985,7 +9443,7 @@
       "cimguiname": "TextEditor_UnfoldAll",
       "defaults": {},
       "funcname": "UnfoldAll",
-      "location": "TextEditor:521",
+      "location": "TextEditor:618",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_UnfoldAll",
       "ret": "void",
@@ -8011,7 +9469,7 @@
       "cimguiname": "TextEditor_UnfoldAroundLine",
       "defaults": {},
       "funcname": "UnfoldAroundLine",
-      "location": "TextEditor:519",
+      "location": "TextEditor:616",
       "namespace": "TextEditor",
       "ov_cimguiname": "TextEditor_UnfoldAroundLine",
       "ret": "void",
@@ -8039,7 +9497,7 @@
       "conv": "DocPos",
       "defaults": {},
       "funcname": "VisPos2DocPos",
-      "location": "TextEditor:300",
+      "location": "TextEditor:410",
       "namespace": "TextEditor",
       "nonUDT": 1,
       "ov_cimguiname": "TextEditor_VisPos2DocPos",
@@ -8061,7 +9519,7 @@
       "cimguiname": "TextEditor_destroy",
       "defaults": {},
       "destructor": true,
-      "location": "TextEditor:38",
+      "location": "TextEditor:43",
       "ov_cimguiname": "TextEditor_destroy",
       "ret": "void",
       "signature": "(TextEditor*)",
@@ -8185,7 +9643,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "VisPos",
-      "location": "TextEditor:72",
+      "location": "TextEditor:80",
       "namespace": "TextEditor::VisPos",
       "ov_cimguiname": "VisPos_VisPos_Nil",
       "signature": "()",
@@ -8209,7 +9667,7 @@
       "constructor": true,
       "defaults": {},
       "funcname": "VisPos",
-      "location": "TextEditor:78",
+      "location": "TextEditor:86",
       "namespace": "TextEditor::VisPos",
       "ov_cimguiname": "VisPos_VisPos_size_t",
       "signature": "(size_t,size_t)",
@@ -8229,7 +9687,7 @@
       "cimguiname": "VisPos_destroy",
       "defaults": {},
       "destructor": true,
-      "location": "TextEditor:72",
+      "location": "TextEditor:80",
       "ov_cimguiname": "VisPos_destroy",
       "ret": "void",
       "signature": "(VisPos*)",

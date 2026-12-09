@@ -1,4 +1,5 @@
 local t={
+  TEXTEDITOR_API="IMGUI_API",
   closeCurlyBracket="'}'",
   closeParenthesis="')'",
   closeSquareBracket="']'",

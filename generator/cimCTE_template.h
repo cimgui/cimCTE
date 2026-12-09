@@ -22,6 +22,8 @@ CIMGUI_API char* TextEditor_GetText_alloc(TextEditor* self);
 CIMGUI_API void TextEditor_GetText_free(char* ptr);
 //returned value must be used to copy value before calling TextEditor_GetText_static again
 CIMGUI_API const char* TextEditor_GetText_static(TextEditor* self);
+
+#ifdef USE_JAMES_AUTOCOMPLETE
 ////////////Autocomplete
 //TextEditor_SetAutoCompleteConfig copies the config, so it can be destroyed afterwards
 //NULL strings are treated as empty
@@ -66,6 +68,7 @@ CIMGUI_API const char* AutoCompleteState_GetLabel(AutoCompleteState* self,size_t
 CIMGUI_API void AutoCompleteState_SetSuggestionsPromise(AutoCompleteState* self,bool value);
 //labels can be NULL, otherwise it must have count entries
 CIMGUI_API void TextEditor_SetAutoCompleteSuggestions_array(TextEditor* self,const char** suggestions,const char** labels,size_t count);
+#endif //USE_JAMES_AUTOCOMPLETE
 ////////////Dejavu
 CIMGUI_API int GetDejavu(void** deja);
 CIMGUI_API int Getnotosans(void** noto);

@@ -44,6 +44,8 @@ CIMGUI_API const char* TextEditor_GetText_static(TextEditor* self)
     str.assign(self->GetText());
     return str.c_str();
 }
+
+#ifdef USE_JAMES_AUTOCOMPLETE
 ////////////Autocomplete
 CIMGUI_API AutoCompleteConfig* AutoCompleteConfig_AutoCompleteConfig()
 {
@@ -205,6 +207,7 @@ CIMGUI_API void TextEditor_SetAutoCompleteSuggestions_array(TextEditor* self,con
     else
         self->SetAutoCompleteSuggestions(s);
 }
+#endif //USE_JAMES_AUTOCOMPLETE
 ////////////Dejavu
 CIMGUI_API int Getnotosans(void** noto)
 {

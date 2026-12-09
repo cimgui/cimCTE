@@ -57,6 +57,16 @@ static inline ImVec2_c ConvertFromCPP_ImVec2(const ImVec2& src)
     dest.y = src.y;
     return dest;
 }
+static inline TextEditor ConvertToCPP_TextEditor(const TextEditor_c& src)
+{
+    TextEditor dest;
+    return dest;
+}
+static inline TextEditor_c ConvertFromCPP_TextEditor(const TextEditor& src)
+{
+    TextEditor_c dest;
+    return dest;
+}
 static inline VisPos ConvertToCPP_VisPos(const VisPos_c& src)
 {
     VisPos dest;
@@ -154,14 +164,6 @@ CIMGUI_API bool TextEditor_IsReadOnlyEnabled(TextEditor* self)
 {
     return self->IsReadOnlyEnabled();
 }
-CIMGUI_API void TextEditor_SetFindReplaceEnabled(TextEditor* self,bool value)
-{
-    return self->SetFindReplaceEnabled(value);
-}
-CIMGUI_API bool TextEditor_IsFindReplaceEnabled(TextEditor* self)
-{
-    return self->IsFindReplaceEnabled();
-}
 CIMGUI_API void TextEditor_SetCaretsVisible(TextEditor* self,bool value)
 {
     return self->SetCaretsVisible(value);
@@ -201,6 +203,14 @@ CIMGUI_API void TextEditor_SetShowTabsEnabled(TextEditor* self,bool value)
 CIMGUI_API bool TextEditor_IsShowTabsEnabled(TextEditor* self)
 {
     return self->IsShowTabsEnabled();
+}
+CIMGUI_API void TextEditor_SetShortTabsEnabled(TextEditor* self,bool value)
+{
+    return self->SetShortTabsEnabled(value);
+}
+CIMGUI_API bool TextEditor_IsShortTabsEnabled(TextEditor* self)
+{
+    return self->IsShortTabsEnabled();
 }
 CIMGUI_API void TextEditor_SetShowLineNumbersEnabled(TextEditor* self,bool value)
 {
@@ -360,6 +370,14 @@ CIMGUI_API const char* TextEditor_GetLineText(TextEditor* self,size_t line)
     str.assign(self->GetLineText(line));
     return str.c_str();
 }
+CIMGUI_API ImWchar TextEditor_GetCodePoint(TextEditor* self,DocPos_c pos)
+{
+    return self->GetCodePoint(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API void TextEditor_ReplaceAllText(TextEditor* self,const char* text)
+{
+    return self->ReplaceAllText(text);
+}
 CIMGUI_API void TextEditor_ReplaceSectionText_DocPos(TextEditor* self,DocPos_c start,DocPos_c end,const char* text)
 {
     return self->ReplaceSectionText(ConvertToCPP_DocPos(start),ConvertToCPP_DocPos(end),text);
@@ -367,6 +385,38 @@ CIMGUI_API void TextEditor_ReplaceSectionText_DocPos(TextEditor* self,DocPos_c s
 CIMGUI_API void TextEditor_ReplaceSectionText_DocSelection(TextEditor* self,const DocSelection_c selection,const char* text)
 {
     return self->ReplaceSectionText(ConvertToCPP_DocSelection(selection),text);
+}
+CIMGUI_API void TextEditor_InsertSectionText(TextEditor* self,DocPos_c pos,const char* text)
+{
+    return self->InsertSectionText(ConvertToCPP_DocPos(pos),text);
+}
+CIMGUI_API Change* Change_Change_Nil(void)
+{
+    return IM_NEW(Change)();
+}
+CIMGUI_API void Change_destroy(Change* self)
+{
+    IM_DELETE(self);
+}
+CIMGUI_API Change* Change_Change_DocPosstd_string_view(DocPos_c pos,const char* text)
+{
+    return IM_NEW(Change)(ConvertToCPP_DocPos(pos),text);
+}
+CIMGUI_API Change* Change_Change_DocPosDocPos(DocPos_c start,DocPos_c end)
+{
+    return IM_NEW(Change)(ConvertToCPP_DocPos(start),ConvertToCPP_DocPos(end));
+}
+CIMGUI_API void Changes_insertText(Changes* self,DocPos_c pos,const char* text)
+{
+    return self->insertText(ConvertToCPP_DocPos(pos),text);
+}
+CIMGUI_API void Changes_deleteText(Changes* self,DocPos_c start,DocPos_c end)
+{
+    return self->deleteText(ConvertToCPP_DocPos(start),ConvertToCPP_DocPos(end));
+}
+CIMGUI_API DocPos_c Changes_applyChangesToPosition(Changes* self,const TextEditor_c editor,DocPos_c pos)
+{
+    return ConvertFromCPP_DocPos(self->applyChangesToPosition(ConvertToCPP_TextEditor(editor),ConvertToCPP_DocPos(pos)));
 }
 CIMGUI_API void TextEditor_ClearText(TextEditor* self)
 {
@@ -419,6 +469,14 @@ CIMGUI_API bool TextEditor_CanRedo(TextEditor* self)
 CIMGUI_API size_t TextEditor_GetUndoIndex(TextEditor* self)
 {
     return self->GetUndoIndex();
+}
+CIMGUI_API void TextEditor_StartTransactionAggregation(TextEditor* self)
+{
+    return self->StartTransactionAggregation();
+}
+CIMGUI_API void TextEditor_EndTransactionAggregation(TextEditor* self)
+{
+    return self->EndTransactionAggregation();
 }
 CIMGUI_API void TextEditor_SelectAll(TextEditor* self)
 {
@@ -526,6 +584,102 @@ CIMGUI_API const char* TextEditor_GetWordAtMousePos(TextEditor* self,const ImVec
     str.assign(self->GetWordAtMousePos(ConvertToCPP_ImVec2(mousePos)));
     return str.c_str();
 }
+CIMGUI_API bool TextEditor_IsWord(TextEditor* self,DocPos_c pos)
+{
+    return self->IsWord(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API bool TextEditor_IsKeyword(TextEditor* self,DocPos_c pos)
+{
+    return self->IsKeyword(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API bool TextEditor_IsDeclaration(TextEditor* self,DocPos_c pos)
+{
+    return self->IsDeclaration(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API bool TextEditor_IsIdentifier(TextEditor* self,DocPos_c pos)
+{
+    return self->IsIdentifier(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API bool TextEditor_IsNumber(TextEditor* self,DocPos_c pos)
+{
+    return self->IsNumber(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API bool TextEditor_IsString(TextEditor* self,DocPos_c pos)
+{
+    return self->IsString(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API bool TextEditor_IsWhiteSpace(TextEditor* self,DocPos_c pos)
+{
+    return self->IsWhiteSpace(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API bool TextEditor_IsPunctuation(TextEditor* self,DocPos_c pos)
+{
+    return self->IsPunctuation(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API bool TextEditor_IsComment(TextEditor* self,DocPos_c pos)
+{
+    return self->IsComment(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API const char* TextEditor_GetWord(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetWord(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
+CIMGUI_API const char* TextEditor_GetKeyword(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetKeyword(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
+CIMGUI_API const char* TextEditor_GetDeclaration(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetDeclaration(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
+CIMGUI_API const char* TextEditor_GetIdentifier(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetIdentifier(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
+CIMGUI_API const char* TextEditor_GetNumber(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetNumber(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
+CIMGUI_API const char* TextEditor_GetString(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetString(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
+CIMGUI_API const char* TextEditor_GetWhiteSpace(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetWhiteSpace(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
+CIMGUI_API const char* TextEditor_GetPunctuation(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetPunctuation(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
+CIMGUI_API const char* TextEditor_GetComment(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetComment(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
+CIMGUI_API const char* TextEditor_GetQualifiedIdentifier(TextEditor* self,DocPos_c pos)
+{
+    static std::string str;
+    str.assign(self->GetQualifiedIdentifier(ConvertToCPP_DocPos(pos)));
+    return str.c_str();
+}
 CIMGUI_API void TextEditor_ScrollToLine(TextEditor* self,size_t line,Scroll alignment)
 {
     return self->ScrollToLine(line,alignment);
@@ -558,6 +712,22 @@ CIMGUI_API float TextEditor_GetGlyphWidth(TextEditor* self)
 {
     return self->GetGlyphWidth();
 }
+CIMGUI_API DocPos_c TextEditor_NormalizePos_DocPos(TextEditor* self,DocPos_c pos)
+{
+    return ConvertFromCPP_DocPos(self->NormalizePos(ConvertToCPP_DocPos(pos)));
+}
+CIMGUI_API VisPos_c TextEditor_NormalizePos_VisPos(TextEditor* self,VisPos_c pos)
+{
+    return ConvertFromCPP_VisPos(self->NormalizePos(ConvertToCPP_VisPos(pos)));
+}
+CIMGUI_API bool TextEditor_IsValidPos_DocPos(TextEditor* self,DocPos_c pos)
+{
+    return self->IsValidPos(ConvertToCPP_DocPos(pos));
+}
+CIMGUI_API bool TextEditor_IsValidPos_VisPos(TextEditor* self,VisPos_c pos)
+{
+    return self->IsValidPos(ConvertToCPP_VisPos(pos));
+}
 CIMGUI_API VisPos_c TextEditor_DocPos2VisPos(TextEditor* self,DocPos_c pos)
 {
     return ConvertFromCPP_VisPos(self->DocPos2VisPos(ConvertToCPP_DocPos(pos)));
@@ -578,13 +748,13 @@ CIMGUI_API bool TextEditor_IsVisPosOverGlyph(TextEditor* self,VisPos_c pos)
 {
     return self->IsVisPosOverGlyph(ConvertToCPP_VisPos(pos));
 }
-CIMGUI_API DocPos_c TextEditor_FindWordStart(TextEditor* self,DocPos_c pos,bool wordOnly)
+CIMGUI_API DocPos_c TextEditor_FindWordStart(TextEditor* self,DocPos_c pos)
 {
-    return ConvertFromCPP_DocPos(self->FindWordStart(ConvertToCPP_DocPos(pos),wordOnly));
+    return ConvertFromCPP_DocPos(self->FindWordStart(ConvertToCPP_DocPos(pos)));
 }
-CIMGUI_API DocPos_c TextEditor_FindWordEnd(TextEditor* self,DocPos_c pos,bool wordOnly)
+CIMGUI_API DocPos_c TextEditor_FindWordEnd(TextEditor* self,DocPos_c pos)
 {
-    return ConvertFromCPP_DocPos(self->FindWordEnd(ConvertToCPP_DocPos(pos),wordOnly));
+    return ConvertFromCPP_DocPos(self->FindWordEnd(ConvertToCPP_DocPos(pos)));
 }
 CIMGUI_API void TextEditor_SelectFirstOccurrenceOf(TextEditor* self,const char* text,bool caseSensitive,bool wholeWord)
 {
@@ -633,6 +803,18 @@ CIMGUI_API void TextEditor_SetFindButtonLabel(TextEditor* self,const char* label
 CIMGUI_API void TextEditor_SetFindAllButtonLabel(TextEditor* self,const char* label)
 {
     return self->SetFindAllButtonLabel(label);
+}
+CIMGUI_API void TextEditor_SetFindCapsButtonLabel(TextEditor* self,const char* label)
+{
+    return self->SetFindCapsButtonLabel(label);
+}
+CIMGUI_API void TextEditor_SetFindWholeWordButtonLabel(TextEditor* self,const char* label)
+{
+    return self->SetFindWholeWordButtonLabel(label);
+}
+CIMGUI_API void TextEditor_SetFindCloseButtonLabel(TextEditor* self,const char* label)
+{
+    return self->SetFindCloseButtonLabel(label);
 }
 CIMGUI_API void TextEditor_SetReplaceButtonLabel(TextEditor* self,const char* label)
 {
@@ -685,6 +867,10 @@ CIMGUI_API void TextEditor_ClearChangeCallback(TextEditor* self)
 CIMGUI_API bool TextEditor_HasChangeCallback(TextEditor* self)
 {
     return self->HasChangeCallback();
+}
+CIMGUI_API void TextEditor_SetTransactionCallback(TextEditor* self,void(*cb)(const Changes*))
+{
+    return self->SetTransactionCallback([cb](const Changes& noname1){cb(&noname1);});
 }
 CIMGUI_API void TextEditor_ClearTransactionCallback(TextEditor* self)
 {
@@ -882,6 +1068,46 @@ CIMGUI_API void TextEditor_SpacesToTabs(TextEditor* self)
 {
     return self->SpacesToTabs();
 }
+CIMGUI_API KeyMapping* KeyMapping_KeyMapping_Nil(void)
+{
+    return IM_NEW(KeyMapping)();
+}
+CIMGUI_API void KeyMapping_destroy(KeyMapping* self)
+{
+    IM_DELETE(self);
+}
+CIMGUI_API KeyMapping* KeyMapping_KeyMapping_KeyChord(ImGuiKeyChord keychord,ImGuiInputFlags flags,Function function)
+{
+    return IM_NEW(KeyMapping)(keychord,flags,function);
+}
+CIMGUI_API void KeyMappings_setDefaults(KeyMappings* self)
+{
+    return self->setDefaults();
+}
+CIMGUI_API void KeyMappings_insertMapping(KeyMappings* self,ImGuiKeyChord keychord,bool repeat,Function function)
+{
+    return self->insertMapping(keychord,repeat,function);
+}
+CIMGUI_API void KeyMappings_deleteMapping(KeyMappings* self,ImGuiKeyChord keychord)
+{
+    return self->deleteMapping(keychord);
+}
+CIMGUI_API void TextEditor_SetKeyMappings(TextEditor* self,const KeyMappings* mapping)
+{
+    return self->SetKeyMappings(*mapping);
+}
+CIMGUI_API void TextEditor_ResetKeyMappings(TextEditor* self)
+{
+    return self->ResetKeyMappings();
+}
+CIMGUI_API const KeyMappings* TextEditor_GetKeyMappings(TextEditor* self)
+{
+    return &self->GetKeyMappings();
+}
+CIMGUI_API void TextEditor_SetCustomFunctionCallback(TextEditor* self,void(*cb)(ImGuiKeyChord))
+{
+    return self->SetCustomFunctionCallback([cb](ImGuiKeyChord noname1){cb(noname1);});
+}
 CIMGUI_API ImU32 Palette_get(Palette* self,Color color)
 {
     return self->get(color);
@@ -909,6 +1135,10 @@ CIMGUI_API const Palette* TextEditor_GetDarkPalette()
 CIMGUI_API const Palette* TextEditor_GetLightPalette()
 {
     return &TextEditor::GetLightPalette();
+}
+CIMGUI_API Color TextEditor_GetColor(TextEditor* self,DocPos_c pos)
+{
+    return self->GetColor(ConvertToCPP_DocPos(pos));
 }
 CIMGUI_API Glyph* Glyph_Glyph_Nil(void)
 {
@@ -968,9 +1198,9 @@ CIMGUI_API const char* TextEditor_GetLanguageName(TextEditor* self)
     str.assign(self->GetLanguageName());
     return str.c_str();
 }
-CIMGUI_API void TextEditor_SetLanguageChangeCallback(TextEditor* self,void(*cb)())
+CIMGUI_API void TextEditor_SetLanguageChangedCallback(TextEditor* self,void(*cb)())
 {
-    return self->SetLanguageChangeCallback([cb](){cb();});
+    return self->SetLanguageChangedCallback([cb](){cb();});
 }
 CIMGUI_API const Language* TextEditor_LookupLanguage(const char* name)
 {
@@ -1144,6 +1374,14 @@ CIMGUI_API bool TextDiff_IsShowTabsEnabled(TextDiff* self)
 {
     return self->IsShowTabsEnabled();
 }
+CIMGUI_API void TextDiff_SetShortTabsEnabled(TextDiff* self,bool value)
+{
+    return self->SetShortTabsEnabled(value);
+}
+CIMGUI_API bool TextDiff_IsShortTabsEnabled(TextDiff* self)
+{
+    return self->IsShortTabsEnabled();
+}
 CIMGUI_API void TextDiff_SetShowScrollbarMiniMapEnabled(TextDiff* self,bool value)
 {
     return self->SetShowScrollbarMiniMapEnabled(value);
@@ -1239,6 +1477,8 @@ CIMGUI_API const char* TextEditor_GetText_static(TextEditor* self)
     str.assign(self->GetText());
     return str.c_str();
 }
+
+#ifdef USE_JAMES_AUTOCOMPLETE
 ////////////Autocomplete
 CIMGUI_API AutoCompleteConfig* AutoCompleteConfig_AutoCompleteConfig()
 {
@@ -1400,6 +1640,7 @@ CIMGUI_API void TextEditor_SetAutoCompleteSuggestions_array(TextEditor* self,con
     else
         self->SetAutoCompleteSuggestions(s);
 }
+#endif //USE_JAMES_AUTOCOMPLETE
 ////////////Dejavu
 CIMGUI_API int Getnotosans(void** noto)
 {
