@@ -288,6 +288,14 @@ CIMGUI_API bool TextEditor_IsShowingMatchingBrackets(TextEditor* self)
 {
     return self->IsShowingMatchingBrackets();
 }
+CIMGUI_API void TextEditor_SetShowCodeBlockLines(TextEditor* self,bool value)
+{
+    return self->SetShowCodeBlockLines(value);
+}
+CIMGUI_API bool TextEditor_IsShowingCodeBlockLines(TextEditor* self)
+{
+    return self->IsShowingCodeBlockLines();
+}
 CIMGUI_API void TextEditor_SetCompletePairedGlyphs(TextEditor* self,bool value)
 {
     return self->SetCompletePairedGlyphs(value);

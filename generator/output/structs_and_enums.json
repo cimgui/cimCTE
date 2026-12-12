@@ -145,53 +145,58 @@
       },
       {
         "calc_value": 24,
-        "name": "customColor1",
+        "name": "section",
         "value": "24"
       },
       {
         "calc_value": 25,
-        "name": "customColor2",
+        "name": "customColor1",
         "value": "25"
       },
       {
         "calc_value": 26,
-        "name": "customColor3",
+        "name": "customColor2",
         "value": "26"
       },
       {
         "calc_value": 27,
-        "name": "customColor4",
+        "name": "customColor3",
         "value": "27"
       },
       {
         "calc_value": 28,
-        "name": "customColor5",
+        "name": "customColor4",
         "value": "28"
       },
       {
         "calc_value": 29,
-        "name": "customColor6",
+        "name": "customColor5",
         "value": "29"
       },
       {
         "calc_value": 30,
-        "name": "customColor7",
+        "name": "customColor6",
         "value": "30"
       },
       {
         "calc_value": 31,
-        "name": "customColor8",
+        "name": "customColor7",
         "value": "31"
       },
       {
         "calc_value": 32,
-        "name": "customColor9",
+        "name": "customColor8",
         "value": "32"
       },
       {
         "calc_value": 33,
-        "name": "count",
+        "name": "customColor9",
         "value": "33"
+      },
+      {
+        "calc_value": 34,
+        "name": "count",
+        "value": "34"
       }
     ],
     "Function": [
@@ -516,29 +521,29 @@
     "Color": "char"
   },
   "locations": {
-    "AutoCompleteConfig": "TextEditor:1034",
-    "AutoCompleteState": "TextEditor:994",
-    "BreakOption": "TextEditor:795",
-    "Change": "TextEditor:236",
-    "Changes": "TextEditor:250",
-    "CodePoint": "TextEditor:1086",
-    "Color": "TextEditor:742",
-    "CustomCaret": "TextEditor:534",
-    "CustomLineNumber": "TextEditor:562",
-    "Decorator": "TextEditor:516",
+    "AutoCompleteConfig": "TextEditor:1058",
+    "AutoCompleteState": "TextEditor:1018",
+    "BreakOption": "TextEditor:798",
+    "Change": "TextEditor:238",
+    "Changes": "TextEditor:252",
+    "CodePoint": "TextEditor:1110",
+    "Color": "TextEditor:744",
+    "CustomCaret": "TextEditor:536",
+    "CustomLineNumber": "TextEditor:564",
+    "Decorator": "TextEditor:518",
     "DocPos": "TextEditor:50",
     "DocSelection": "TextEditor:72",
-    "Function": "TextEditor:643",
-    "Glyph": "TextEditor:803",
-    "Iterator": "TextEditor:826",
-    "KeyMapping": "TextEditor:703",
-    "KeyMappings": "TextEditor:714",
-    "Language": "TextEditor:862",
-    "LineBreakConfig": "TextEditor:1170",
-    "Palette": "TextEditor:779",
-    "PopupData": "TextEditor:597",
-    "Scroll": "TextEditor:363",
-    "SquiggleStyle": "TextEditor:463",
+    "Function": "TextEditor:645",
+    "Glyph": "TextEditor:806",
+    "Iterator": "TextEditor:832",
+    "KeyMapping": "TextEditor:705",
+    "KeyMappings": "TextEditor:716",
+    "Language": "TextEditor:868",
+    "LineBreakConfig": "TextEditor:1194",
+    "Palette": "TextEditor:782",
+    "PopupData": "TextEditor:599",
+    "Scroll": "TextEditor:365",
+    "SquiggleStyle": "TextEditor:465",
     "TextDiff": "TextDiff:22",
     "TextEditor": "TextEditor:40",
     "TrieAutoComplete": "TrieAutoComplete:39",
@@ -779,6 +784,10 @@
       {
         "name": "color",
         "type": "Color"
+      },
+      {
+        "name": "blockMarker",
+        "type": "uint8_t"
       },
       {
         "name": "breakOption",
